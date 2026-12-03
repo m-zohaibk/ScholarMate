@@ -5,6 +5,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { scrubAiTellsDeep } from '@/lib/humanize-text';
 import { z } from 'genkit';
 
 const ExplainSimplyInputSchema = z.object({
@@ -37,7 +38,8 @@ Rules:
 - Use short sentences and everyday words. Avoid jargon; if a hard word is needed, explain it in brackets.
 - Keep it to 2-4 sentences.
 - Add one simple real-life example starting with "For example,".
-- Stay faithful to the original explanation — do not add new facts.
+- Stay faithful to the original explanation, and do not add new facts.
+- Never use dash punctuation of any kind. Use commas or full stops instead. Write in a natural way, the way a student would explain it to a friend, and avoid stock phrases such as furthermore, moreover and in conclusion.
 
 Respond strictly as one valid JSON object matching the output schema.`,
 });
@@ -50,6 +52,6 @@ const explainSimplyFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await prompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );

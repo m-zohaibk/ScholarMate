@@ -37,9 +37,9 @@ interface AppShellProps {
 const NAV = {
   student: [
     { label: 'Dashboard', href: '/student', icon: LayoutDashboard, blurb: 'Overview & activity' },
-    { label: 'Study Notes', href: '/student/notes', icon: FileText, blurb: 'AI-structured notes' },
+    { label: 'Study Notes', href: '/student/notes', icon: FileText, blurb: 'Structured notes from your files' },
     { label: 'Quizzes', href: '/student/quizzes', icon: PenTool, blurb: 'Test yourself' },
-    { label: 'Weak Areas', href: '/student/weak-areas', icon: Target, blurb: 'Knowledge-gap detection' },
+    { label: 'Weak Areas', href: '/student/weak-areas', icon: Target, blurb: 'Find knowledge gaps' },
     { label: 'Study Schedule', href: '/student/schedule', icon: Calendar, blurb: 'Plan sessions' },
   ],
   teacher: [

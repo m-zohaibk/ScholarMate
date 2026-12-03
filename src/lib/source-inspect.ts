@@ -209,7 +209,7 @@ export function chunksForPageRange(source: StoredSource, startPage: number, endP
   return parts.map((part, index) => ({
     id: makeId('chunk'),
     sourceName: source.name,
-    label: parts.length > 1 ? `Pages ${start}–${end} (part ${index + 1} of ${parts.length})` : `Pages ${start}–${end}`,
+    label: parts.length > 1 ? `Pages ${start} to ${end} (part ${index + 1} of ${parts.length})` : `Pages ${start} to ${end}`,
     text: part,
   }));
 }

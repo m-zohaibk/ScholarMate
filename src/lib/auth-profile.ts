@@ -94,7 +94,7 @@ export function describeAuthError(error: unknown): string {
     case 'auth/invalid-email':
       return 'That email address does not look valid.';
     case 'auth/weak-password':
-      return 'Password is too weak — use at least 6 characters.';
+      return 'Password is too weak. Use at least 6 characters.';
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
@@ -111,7 +111,7 @@ export function describeAuthError(error: unknown): string {
     case 'auth/cancelled-popup-request':
       return 'Sign-in was cancelled.';
     case 'auth/network-request-failed':
-      return 'Network problem — check your connection and try again.';
+      return 'Network problem. Check your connection and try again.';
     default:
       return 'Something went wrong. Please try again.';
   }

@@ -6,7 +6,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 
 const FEATURES = [
   { icon: BookOpen, title: 'Structured notes', text: 'Complete notes generated from your own material, part by part.' },
-  { icon: PenTool, title: 'Adaptive quizzes', text: 'Questions that follow your level — and typed answers graded on meaning.' },
+  { icon: PenTool, title: 'Adaptive quizzes', text: 'Questions that follow your level, and typed answers are graded on meaning.' },
   { icon: Target, title: 'Weak areas, fixed', text: 'Your knowledge gaps are found automatically and turned into practice.' },
 ];
 

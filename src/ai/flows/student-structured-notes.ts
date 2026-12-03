@@ -8,6 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { scrubAiTellsDeep } from '@/lib/humanize-text';
 import { z } from 'genkit';
 
 const StudentStructuredNotesInputSchema = z.object({
@@ -44,7 +45,7 @@ export type StudentStructuredNotesOutput = z.infer<typeof StudentStructuredNotes
 export async function generateStructuredNotes(input: StudentStructuredNotesInput, options?: { apiKey?: string }): Promise<StudentStructuredNotesOutput> {
   if (options?.apiKey) {
     const { output } = await prompt(input, { config: { apiKey: options.apiKey } });
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
   return studentStructuredNotesFlow(input);
 }
@@ -64,7 +65,11 @@ Instructions:
 3. Organize content into a hierarchical structure using logical sections and headings.
 4. Extract key facts, definitions, and concepts into bullet points.
 5. Write in simple, easy wording throughout. When a hard or technical term appears, keep the term and add a short plain-words explanation in brackets.
-6. Stay faithful to the provided material only — do not add facts from outside it.
+6. Stay faithful to the provided material only, and do not add facts from outside it.
+Writing style, follow this strictly:
+- Write the way a careful student writes in their own words. Use plain, natural sentences and vary their length. Do not make every sentence or point the same length, and do not start sentences with the same word again and again.
+- Never use dash punctuation of any kind. Use commas or full stops instead. Write compound words as separate words where you can, for example well known, step by step, real life.
+- Avoid stock phrases that sound machine written, such as in conclusion, furthermore, moreover, it is important to note, delve, crucial, and in today's world. Just state the facts.
 
 {{#if studyMaterialText}}
 Extracted Study Material Text:
@@ -93,6 +98,6 @@ const studentStructuredNotesFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await prompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );

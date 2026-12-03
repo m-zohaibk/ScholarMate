@@ -71,7 +71,7 @@ export function StudyPlanDialog({ open, onOpenChange, initial, topicSuggestions,
       return;
     }
     if (subjects.some((subject) => !subject.examDate)) {
-      setError('Every subject needs its exam date — the plan is built backwards from it.');
+      setError('Every subject needs its exam date. The plan is built backwards from it.');
       return;
     }
     onGenerate({ subjects, hoursPerDay, dayStartTime });
@@ -85,7 +85,7 @@ export function StudyPlanDialog({ open, onOpenChange, initial, topicSuggestions,
             <Sparkles className="size-5 text-primary" /> Build my study plan
           </DialogTitle>
           <DialogDescription>
-            The plan works backwards from each exam date — learn first, practice in the middle, revision at the end. Your weak topics from Weak Areas are prioritized automatically.
+            The plan works backwards from each exam date. Learn first, practice in the middle, revision at the end. Your weak topics from Weak Areas are prioritized automatically.
           </DialogDescription>
         </DialogHeader>
 
@@ -152,7 +152,7 @@ export function StudyPlanDialog({ open, onOpenChange, initial, topicSuggestions,
             {generating ? <><Loader2 className="mr-2 size-5 animate-spin" /> Building your plan...</> : <><Sparkles className="mr-2 size-5" /> Generate plan</>}
           </Button>
           <p className="text-center text-xs leading-relaxed text-muted-foreground">
-            Sessions are added as normal tasks — your manual tasks are never touched, and rebalancing only replaces future planned sessions.
+            Sessions are added as normal tasks. Your manual tasks are never touched, and rebalancing only replaces future planned sessions.
           </p>
         </div>
       </DialogContent>

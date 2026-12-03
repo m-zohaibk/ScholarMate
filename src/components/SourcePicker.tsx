@@ -220,7 +220,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
       if (choice.mode === 'range' && source.kind === 'pdf') {
         chunks.push(...chunksForPageRange(source, choice.range[0], choice.range[1]));
         pagesSelected += Math.max(0, choice.range[1] - choice.range[0] + 1);
-        topicTitles.push(`Pages ${choice.range[0]}–${choice.range[1]}`);
+        topicTitles.push(`Pages ${choice.range[0]} to ${choice.range[1]}`);
       } else {
         const selectedTopics = source.topics.filter((topic) => choice.topicIds.includes(topic.id));
         chunks.push(...chunksForTopics(source, selectedTopics));
@@ -278,7 +278,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <Label>Study Material (PDF, DOCX, PPTX, or image — multiple files allowed)</Label>
+        <Label>Study Material (PDF, DOCX, PPTX, or image, multiple files allowed)</Label>
         <input
           type="file"
           multiple
@@ -297,7 +297,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
           </span>
           <span className="text-center">
             <span className="block text-sm font-semibold">{processing ? `Reading ${processing}…` : 'Click to add study files'}</span>
-            <span className="mt-1 block text-xs text-muted-foreground">Attach one file or several — every attached file is included. Chapters are detected automatically.</span>
+            <span className="mt-1 block text-xs text-muted-foreground">Attach one file or several. Every attached file is included. Chapters are detected automatically.</span>
           </span>
         </button>
       </div>
@@ -335,7 +335,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
                   {source.kind === 'pdf' ? `${source.totalPages} pages · ` : ''}
                   {source.topicSource === 'outline'
                     ? `${source.topics.length} chapters detected inside the file`
-                    : 'No chapters inside this file — whole document'}
+                    : 'No chapters inside this file, so the whole document is used'}
                 </p>
               </div>
               <Button
@@ -396,7 +396,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
                     <span className="min-w-0 flex-1 truncate font-medium">{topic.title}</span>
                     {source.kind === 'pdf' && (
                       <span className="shrink-0 text-xs text-muted-foreground">
-                        p. {topic.startPage}–{topic.endPage}
+                        p. {topic.startPage} to {topic.endPage}
                       </span>
                     )}
                   </label>
@@ -446,7 +446,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
                   />
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Pages {choice.range[0]}–{choice.range[1]} of {source.totalPages} will be used.
+                  Pages {choice.range[0]} to {choice.range[1]} of {source.totalPages} will be used.
                 </p>
               </div>
             )}

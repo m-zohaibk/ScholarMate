@@ -6,6 +6,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { scrubAiTellsDeep } from '@/lib/humanize-text';
 import { z } from 'genkit';
 
 const PlanTopicSchema = z.object({
@@ -86,6 +87,7 @@ Planning rules:
 6. If a subject has no topic list, plan sensible broad sessions for it (e.g. "Learn: <subject> fundamentals", "Practice: <subject> questions").
 7. Titles must be specific and actionable, naming the topic when there is one.
 8. Return sessions in date order.
+9. Write the plan title, summary and session titles in plain natural wording. Never use dash punctuation of any kind, use commas or full stops instead, and avoid stock phrases such as furthermore, moreover and in conclusion.
 
 Respond strictly as one valid JSON object matching the output schema. Do not wrap the response in Markdown fences or add commentary.`,
 });
@@ -98,6 +100,6 @@ const studyPlanFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await prompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );

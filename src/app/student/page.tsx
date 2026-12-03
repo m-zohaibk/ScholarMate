@@ -204,7 +204,7 @@ export default function StudentDashboard() {
                 return weakTopics.length ? (
                   <>
                     <p className="text-sm font-medium leading-relaxed">
-                      {weakTopics.length} weak topic{weakTopics.length === 1 ? '' : 's'} detected — weakest: {weakTopics[0].topic} ({weakTopics[0].avgPct}%).
+                      {weakTopics.length} weak topic{weakTopics.length === 1 ? '' : 's'} detected. Weakest: {weakTopics[0].topic} ({weakTopics[0].avgPct}%).
                     </p>
                     <Button size="sm" className="w-full rounded-xl" asChild>
                       <Link href="/student/weak-areas">Fix My Weak Areas</Link>

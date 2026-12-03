@@ -6,6 +6,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { scrubAiTellsDeep } from '@/lib/humanize-text';
 import { z } from 'genkit';
 
 const EvaluateAnswerInputSchema = z.object({
@@ -45,7 +46,7 @@ Marking rules:
 3. "correct" = all key points of the reference answer are present in substance.
 4. "partial" = at least one key point is present, but an important part is missing, wrong, or too vague to count.
 5. "incorrect" = the key points are missing, the answer says the opposite, or it answers a different question.
-6. Feedback: one or two short sentences. Name what the student got right first, then exactly what was missing or wrong. Be encouraging and specific.
+6. Feedback: one or two short sentences. Name what the student got right first, then exactly what was missing or wrong. Be encouraging and specific. Write the feedback in plain natural words and never use dash punctuation, use commas or full stops instead.
 
 Respond strictly as one valid JSON object matching the output schema. Do not wrap the response in Markdown fences or add commentary.`,
 });
@@ -58,6 +59,6 @@ const evaluateAnswerFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await prompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );

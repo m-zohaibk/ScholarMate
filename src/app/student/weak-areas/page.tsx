@@ -117,7 +117,7 @@ export default function WeakAreasPage() {
         </p>
         <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your Weak Areas</h1>
         <p className="mt-1.5 max-w-2xl text-muted-foreground">
-          Every quiz you finish updates this page automatically. Topics are scored from all your attempts — no extra work, just practice where it counts.
+          Every quiz you finish updates this page automatically. Topics are scored from all your attempts. No extra work, just practice where it counts.
         </p>
       </div>
 

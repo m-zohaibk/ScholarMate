@@ -29,7 +29,7 @@ const FEATURES = [
   {
     icon: Zap,
     title: 'AI Quiz Generator',
-    desc: 'Generate MCQs, short answers and conceptual questions from any material in seconds — with instant feedback.',
+    desc: 'Generate MCQs, short answers and conceptual questions from any material in seconds, with instant feedback.',
     tint: 'bg-primary/10 text-primary',
   },
   {
@@ -59,13 +59,13 @@ const FEATURES = [
   {
     icon: Brain,
     title: 'Active Recall Engine',
-    desc: 'Built on proven learning science — testing beats re-reading. Every quiz strengthens long-term retention.',
+    desc: 'Built on proven learning science. Testing beats reading the same pages again. Every quiz strengthens long term retention.',
     tint: 'bg-rose-500/10 text-rose-600',
   },
 ];
 
 const STEPS = [
-  { n: '01', title: 'Upload material', desc: 'Drop in PDFs, photos of handwritten notes, DOCX or PPTX files — no size limits.' },
+  { n: '01', title: 'Upload material', desc: 'Drop in PDFs, photos of handwritten notes, DOCX or PPTX files, with no size limits.' },
   { n: '02', title: 'AI does the heavy lifting', desc: 'Our AI transcribes, summarizes and structures your content into study-ready notes.' },
   { n: '03', title: 'Practice & master', desc: 'Take auto-generated quizzes with instant feedback and AI explanations until it sticks.' },
 ];
@@ -148,8 +148,8 @@ export default function Home() {
                 </span>
               </h1>
               <p className="animate-fade-up delay-200 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Upload PDFs, handwritten pages or slides — ScholarMate transcribes them,
-                builds structured notes and generates quizzes with instant AI feedback.
+                Upload PDFs, handwritten pages or slides. ScholarMate transcribes them,
+                builds structured notes and generates quizzes with instant feedback.
               </p>
               <div className="animate-fade-up delay-300 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button size="lg" className="h-12 w-full rounded-2xl px-8 text-base font-semibold shadow-xl shadow-primary/30 sm:w-auto" asChild>
@@ -178,13 +178,13 @@ export default function Home() {
             <div className="relative mx-auto mt-14 hidden max-w-5xl lg:block">
               <div className="animate-float-slow absolute -left-4 top-6 z-10 w-64 rounded-3xl border border-border/50 bg-card p-5 shadow-lift">
                 <div className="flex items-center gap-2 text-primary"><PenTool className="size-4" /><p className="text-xs font-bold uppercase tracking-wider">Quiz ready</p></div>
-                <p className="mt-2 text-sm font-semibold">Photosynthesis — 10 questions</p>
+                <p className="mt-2 text-sm font-semibold">Photosynthesis, 10 questions</p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full w-4/5 rounded-full bg-gradient-to-r from-primary to-accent" /></div>
                 <p className="mt-2 text-xs text-muted-foreground">Score 8/10 · Explanations included</p>
               </div>
               <div className="animate-float-slow absolute -right-4 top-16 z-10 w-64 rounded-3xl border border-border/50 bg-card p-5 shadow-lift [animation-delay:1.8s]">
                 <div className="flex items-center gap-2 text-accent"><FileText className="size-4" /><p className="text-xs font-bold uppercase tracking-wider">Notes generated</p></div>
-                <p className="mt-2 text-sm font-semibold">Chapter 4 — structured summary</p>
+                <p className="mt-2 text-sm font-semibold">Chapter 4, structured summary</p>
                 <div className="mt-3 space-y-1.5">
                   <div className="h-2 w-full rounded-full bg-muted" /><div className="h-2 w-5/6 rounded-full bg-muted" /><div className="h-2 w-4/6 rounded-full bg-muted" />
                 </div>
@@ -218,7 +218,7 @@ export default function Home() {
             <h2 className="mt-3 font-headline text-3xl font-bold tracking-tight sm:text-4xl">
               Everything you need to <span className="text-gradient">learn faster</span>
             </h2>
-            <p className="mt-4 text-muted-foreground">One platform for the full study loop — capture, understand, practice, repeat.</p>
+            <p className="mt-4 text-muted-foreground">One platform for the full study loop. Capture, understand, practice, repeat.</p>
           </div>
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
@@ -272,7 +272,7 @@ export default function Home() {
               <div className="relative">
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-white/15 backdrop-blur"><GraduationCap className="size-6" /></span>
                 <h3 className="mt-5 font-headline text-2xl font-bold sm:text-3xl">For Teachers</h3>
-                <p className="mt-3 max-w-md text-white/80">Paste a syllabus, get balanced exams with answer keys — then publish them straight to your class.</p>
+                <p className="mt-3 max-w-md text-white/80">Paste a syllabus, get balanced exams with answer keys, then publish them straight to your class.</p>
                 <span className="mt-6 inline-flex items-center font-semibold">Open Teacher Hub <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" /></span>
               </div>
             </Link>

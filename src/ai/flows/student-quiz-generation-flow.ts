@@ -5,6 +5,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {scrubAiTellsDeep} from '@/lib/humanize-text';
 
 const StudentQuizGenerationInputSchema = z.object({
   studyMaterialDataUri: z
@@ -47,7 +48,7 @@ export async function generateStudentQuiz(
 ): Promise<StudentQuizGenerationOutput> {
   if (options?.apiKey) {
     const { output } = await generateStudentQuizPrompt(input, { config: { apiKey: options.apiKey } });
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
   return studentQuizGenerationFlow(input);
 }
@@ -87,6 +88,7 @@ Instructions:
 2. Short Answer: The 'correctAnswer' should be concise (1-2 sentences max).
 3. Conceptual: Questions should test understanding, not just recall.
 4. ALWAYS provide an explanation that helps the student learn from their mistakes.
+5. Write every question, option, answer and explanation in plain natural wording, the way a teacher writes on paper. Never use dash punctuation of any kind, use commas or full stops instead, and avoid stock phrases such as furthermore, moreover, in conclusion and it is important to note.
 
 Respond strictly as one valid JSON object matching the output schema. Do not wrap the response in Markdown fences, add commentary, or use trailing commas.`,
 });
@@ -99,6 +101,6 @@ const studentQuizGenerationFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await generateStudentQuizPrompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );

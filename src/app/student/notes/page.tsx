@@ -410,7 +410,7 @@ export default function StudentNotesGenerator() {
       if (result.failed?.length) {
         toast({
           title: 'Notes generated with gaps',
-          description: `These parts could not be generated: ${result.failed.join('; ')}. Everything else is complete — try generating again for the missing parts.`,
+          description: `These parts could not be generated: ${result.failed.join('; ')}. Everything else is complete. Try generating again for the missing parts.`,
           variant: 'destructive',
         });
       } else {
@@ -509,8 +509,8 @@ export default function StudentNotesGenerator() {
                 </Tabs>
                 <p className="text-xs leading-relaxed text-muted-foreground">
                   {detailLevel === 'summary'
-                    ? 'One fast pass over the selected material — the main points only.'
-                    : 'Complete notes in easy wording, with the summary at the end. Parts generate steadily in parallel — paced to stay within free API limits — so almost nothing is missed.'}
+                    ? 'A short version. It covers the main points only.'
+                    : 'Full notes that cover all of the material, with the summary placed at the end.'}
                 </p>
               </div>
               <Button className="h-12 w-full rounded-2xl text-base font-semibold shadow-lg shadow-accent/25" disabled={loading || !canGenerate} onClick={() => void handleGenerate()}>
@@ -518,9 +518,9 @@ export default function StudentNotesGenerator() {
               </Button>
               {loading && (
                 <GenerationProgress
-                  title={progress && progress.total > 1 ? `Generating your notes — ${progress.done} of ${progress.total} parts complete` : 'Generating your notes'}
+                  title={progress && progress.total > 1 ? `Generating your notes, ${progress.done} of ${progress.total} parts complete` : 'Generating your notes'}
                   hint={progress && progress.total > 1
-                    ? `${progress.done} of ${progress.total} parts complete${progress.label ? ` — now: ${progress.label}` : ''}. Parts generate steadily — paced to stay within the free API limit — and appear below as they finish. Finished parts are always kept.`
+                    ? `${progress.done} of ${progress.total} parts complete${progress.label ? `, now on ${progress.label}` : ''}. Finished parts appear below as they are ready, and finished parts are always kept.`
                     : 'Reading your material and writing structured notes. The first generation after a while can take up to a minute.'}
                 />
               )}
@@ -550,11 +550,11 @@ export default function StudentNotesGenerator() {
             <div className="animate-in fade-in space-y-5 duration-500">
               <div className="flex items-center gap-2.5 rounded-2xl border border-primary/20 bg-primary/[0.05] px-4 py-3 text-sm font-medium text-primary">
                 <Loader2 className="size-4 shrink-0 animate-spin" />
-                Your notes are appearing as each part finishes{progress ? ` — ${progress.done} of ${progress.total} parts ready` : ''}.
+                Your notes are appearing as each part finishes{progress ? `, ${progress.done} of ${progress.total} parts ready` : ''}.
               </div>
               <div className="min-w-0">
                 <h2 className="truncate font-headline text-2xl font-bold tracking-tight text-primary">{streamed.title}</h2>
-                <p className="mt-0.5 text-xs text-muted-foreground">Still generating — this preview fills in part by part, in document order.</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Still generating. This preview fills in part by part, in document order.</p>
               </div>
               <NoteSections sections={streamed.sections.slice(0, revealed)} />
               {streamed.summary ? (

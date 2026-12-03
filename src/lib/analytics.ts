@@ -99,7 +99,7 @@ export function resolveAdaptiveDifficulty(
   }
   return {
     level: 'Medium',
-    reason: 'No quiz history yet — starting at Medium. It adapts as you practice.',
+    reason: 'No quiz history yet, so you start at Medium. It adapts as you practice.',
   };
 }
 
@@ -147,14 +147,14 @@ export function buildFeedbackSummary(
 
   const headline =
     pct >= 80
-      ? 'Strong work — you have a good grip on this material.'
+      ? 'Strong work. You have a good grip on this material.'
       : pct >= 50
-        ? 'Good progress — a few gaps are holding your score back.'
-        : 'This topic needs attention — the gaps below are exactly where to start.';
+        ? 'Good progress. A few gaps are holding your score back.'
+        : 'This topic needs attention. The gaps below are exactly where to start.';
 
   const nextStep = missed.length
     ? `Revise the ${missed.length} missed question${missed.length === 1 ? '' : 's'} below${topic ? `, then re-check ${topic} from your Weak Areas page` : ', then try a practice round from your Weak Areas page'}.`
-    : 'No missed questions — move the difficulty up or try a new topic to keep growing.';
+    : 'No missed questions. Move the difficulty up or try a new topic to keep growing.';
 
   return { headline, pct, correctCount: score, missed, nextStep };
 }

@@ -25,7 +25,7 @@ export function GenerationProgress({ title, hint }: { title: string; hint?: stri
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold">{title}</p>
           <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-            {hint || 'Working on it now — larger documents take longer. Please keep this page open.'}
+            {hint || 'Working on it now. Larger documents take longer. Please keep this page open.'}
             <span className="font-medium text-foreground"> {seconds}s</span>
           </p>
         </div>

@@ -8,6 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
+import { scrubAiTellsDeep } from '@/lib/humanize-text';
 import { z } from 'genkit';
 
 // Input Schema
@@ -51,7 +52,7 @@ const quizGeneratorPrompt = ai.definePrompt({
 {{#if syllabusFileUri}}
 Source PDF:
 {{media url=syllabusFileUri contentType="application/pdf"}}
-{{/if}}\n\nQuestion Types: {{{questionTypes}}}\nDifficulty Level: {{{difficulty}}}\nNumber of Questions: {{{numQuestions}}}\n\n{{#if includeKeywords}}\nEnsure the following keywords are included in the quiz: {{{includeKeywords}}}\n{{/if}}\n{{#if excludeKeywords}}\nEnsure the following keywords are explicitly excluded from the quiz: {{{excludeKeywords}}}\n{{/if}}\n\nGenerate a quiz with a clear title and description. Each question should be one of the specified types.\nFor 'MCQ' questions, provide 4 distinct options and clearly mark the 'correctAnswer'.\nFor 'short-answer' and 'conceptual' questions, provide a concise 'correctAnswer' and an optional 'explanation'.\n\nYour output MUST be a JSON object conforming to the following schema:\n`
+{{/if}}\n\nQuestion Types: {{{questionTypes}}}\nDifficulty Level: {{{difficulty}}}\nNumber of Questions: {{{numQuestions}}}\n\n{{#if includeKeywords}}\nEnsure the following keywords are included in the quiz: {{{includeKeywords}}}\n{{/if}}\n{{#if excludeKeywords}}\nEnsure the following keywords are explicitly excluded from the quiz: {{{excludeKeywords}}}\n{{/if}}\n\nGenerate a quiz with a clear title and description. Write everything in plain natural wording and never use dash punctuation of any kind, use commas or full stops instead, and avoid stock phrases such as furthermore, moreover and in conclusion. Each question should be one of the specified types.\nFor 'MCQ' questions, provide 4 distinct options and clearly mark the 'correctAnswer'.\nFor 'short-answer' and 'conceptual' questions, provide a concise 'correctAnswer' and an optional 'explanation'.\n\nYour output MUST be a JSON object conforming to the following schema:\n`
 });
 
 // Define the flow
@@ -63,7 +64,7 @@ const teacherQuizGenerationFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await quizGeneratorPrompt(input);
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
 );
 
@@ -71,7 +72,7 @@ const teacherQuizGenerationFlow = ai.defineFlow(
 export async function generateTeacherQuiz(input: GenerateTeacherQuizInput, options?: { apiKey?: string }): Promise<GenerateTeacherQuizOutput> {
   if (options?.apiKey) {
     const { output } = await quizGeneratorPrompt(input, { config: { apiKey: options.apiKey } });
-    return output!;
+    return scrubAiTellsDeep(output!);
   }
   return teacherQuizGenerationFlow(input);
 }

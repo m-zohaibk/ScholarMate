@@ -195,7 +195,7 @@ export default function TeacherQuizGenerator() {
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2.5 text-base">
             <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary"><Users className="size-4" /></span>
-            Class Insights — where students struggle
+            Class Insights, where students struggle
           </CardTitle>
           <CardDescription>Built automatically from student attempts on your published quizzes, weakest topics first.</CardDescription>
         </CardHeader>

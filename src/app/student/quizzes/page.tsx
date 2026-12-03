@@ -36,7 +36,7 @@ function ExplainSimplyButton({ question, correctAnswer, explanation }: { questio
       const payload = await parseApiResponse<{ simple: string }>(response);
       setSimple(payload.simple);
     } catch {
-      setSimple('Could not simplify this right now — please try again in a moment.');
+      setSimple('Could not simplify this right now. Please try again in a moment.');
     } finally {
       setBusy(false);
     }
@@ -268,7 +268,7 @@ export default function StudentQuizCenter() {
           verdict: exact ? 'correct' : 'incorrect',
           feedback: exact
             ? 'Your answer matches the reference answer.'
-            : 'Automatic grading was unavailable just now — compare your answer with the reference answer below.',
+            : 'Automatic grading was unavailable just now. Compare your answer with the reference answer below.',
         },
       }));
       if (exact) setScore((prev) => prev + 1);
@@ -367,7 +367,7 @@ export default function StudentQuizCenter() {
                     </Select>
                     {difficultyChoice === 'Adaptive' && (
                       <p className="text-xs leading-relaxed text-muted-foreground">
-                        Adaptive level: <span className="font-semibold text-primary">{adaptive.level}</span> — {adaptive.reason}
+                        Adaptive level: <span className="font-semibold text-primary">{adaptive.level}</span>: {adaptive.reason}
                       </p>
                     )}
                   </div>
@@ -447,7 +447,7 @@ export default function StudentQuizCenter() {
               <CardContent className="space-y-4">
                 {lastSummary.missed.length > 0 ? (
                   <div className="space-y-3">
-                    <p className="text-sm font-semibold">What to revise — your missed questions:</p>
+                    <p className="text-sm font-semibold">Your missed questions to revise:</p>
                     {lastSummary.missed.map((missed) => (
                       <div key={missed.index} className="rounded-2xl border border-border/60 bg-card/60 p-4">
                         <p className="text-sm font-medium leading-relaxed">Q{missed.index + 1}. {missed.questionText}</p>
@@ -462,7 +462,7 @@ export default function StudentQuizCenter() {
                     ))}
                   </div>
                 ) : (
-                  <p className="rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-700">Perfect round — nothing missed. Push the level up next time.</p>
+                  <p className="rounded-2xl bg-emerald-500/10 p-4 text-sm font-medium text-emerald-700">Perfect round. Nothing missed. Push the level up next time.</p>
                 )}
                 <div className="flex flex-col gap-2.5 rounded-2xl bg-primary/[0.05] p-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm leading-relaxed"><span className="font-semibold text-primary">Next step:</span> {lastSummary.nextStep}</p>
@@ -543,9 +543,9 @@ export default function StudentQuizCenter() {
                             currentEvaluation.verdict === 'incorrect' && 'text-red-700'
                           )}
                         >
-                          {currentEvaluation.verdict === 'correct' && <><CheckCircle2 className="size-5 shrink-0" /> Correct — full marks</>}
-                          {currentEvaluation.verdict === 'partial' && <><AlertCircle className="size-5 shrink-0" /> Partially correct — half marks</>}
-                          {currentEvaluation.verdict === 'incorrect' && <><XCircle className="size-5 shrink-0" /> Not quite — no marks</>}
+                          {currentEvaluation.verdict === 'correct' && <><CheckCircle2 className="size-5 shrink-0" /> Correct, full marks</>}
+                          {currentEvaluation.verdict === 'partial' && <><AlertCircle className="size-5 shrink-0" /> Partially correct, half marks</>}
+                          {currentEvaluation.verdict === 'incorrect' && <><XCircle className="size-5 shrink-0" /> Not quite, no marks</>}
                         </p>
                         <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{currentEvaluation.feedback}</p>
                       </div>
