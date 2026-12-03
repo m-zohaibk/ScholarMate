@@ -89,6 +89,16 @@ export default function StudySchedulePlanner() {
     }).catch(() => undefined);
   }, [firestore, isUserLoading, user]);
 
+  const taskDates = useMemo(() => {
+    const seen = new Map<string, Date>();
+    for (const task of tasks) {
+      if (seen.has(task.date)) continue;
+      const [year, month, day] = task.date.split('-').map(Number);
+      if (year && month && day) seen.set(task.date, new Date(year, month - 1, day));
+    }
+    return Array.from(seen.values());
+  }, [tasks]);
+
   const selectedKey = formatDateKey(date);
   const dayTasks = useMemo(() => tasks.filter((task) => task.date === selectedKey).sort((a, b) => a.time.localeCompare(b.time)), [selectedKey, tasks]);
   const completed = dayTasks.filter((task) => task.completed);
@@ -282,7 +292,15 @@ export default function StudySchedulePlanner() {
         <div className="space-y-5 lg:col-span-4">
           <Card className="overflow-hidden border-border/60">
             <CardContent className="p-3 sm:p-4">
-              <Calendar mode="single" selected={date} onSelect={(next) => next && setDate(next)} className="mx-auto rounded-2xl" />
+              <Calendar mode="single" selected={date} onSelect={(next) => next && setDate(next)} modifiers={{ hasTask: taskDates }} className="mx-auto w-full max-w-[340px] rounded-2xl" />
+              <div className="mx-auto flex w-full max-w-[340px] items-center justify-between gap-2 px-1 pb-1 pt-2">
+                <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <span className="size-1.5 rounded-full bg-primary" /> Sessions planned
+                </span>
+                <Button type="button" variant="ghost" size="sm" className="h-9 rounded-full px-3 text-xs font-semibold text-primary hover:text-primary" onClick={() => setDate(new Date())}>
+                  Jump to today
+                </Button>
+              </div>
             </CardContent>
           </Card>
           <Card className="border-border/60">
@@ -311,12 +329,12 @@ export default function StudySchedulePlanner() {
 
         <div className="lg:col-span-8">
           <Card className="overflow-hidden border-border/60">
-            <CardHeader className="flex flex-row items-center justify-between gap-3 border-b border-border/60 bg-card/50 pb-4">
+            <CardHeader className="flex flex-col gap-3 border-b border-border/60 bg-card/50 pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <CardTitle className="truncate font-headline text-lg">Schedule for {formatDateLabel(date)}</CardTitle>
-                <CardDescription>Keep each session short, focused, and actionable.</CardDescription>
+                <CardTitle className="font-headline text-lg leading-snug">Schedule for {formatDateLabel(date)}</CardTitle>
+                <CardDescription className="mt-0.5">Keep each session short, focused, and actionable.</CardDescription>
               </div>
-              <Badge variant="outline" className="flex shrink-0 items-center gap-1.5 rounded-full border-primary/25 bg-primary/5 px-3 py-1.5 text-primary">
+              <Badge variant="outline" className="flex shrink-0 items-center gap-1.5 self-start rounded-full border-primary/25 bg-primary/5 px-3 py-1.5 text-primary sm:self-center">
                 <Bell className="size-3" /> Reminders Active
               </Badge>
             </CardHeader>

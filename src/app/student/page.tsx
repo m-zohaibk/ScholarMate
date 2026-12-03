@@ -90,7 +90,7 @@ export default function StudentDashboard() {
             <p className="mt-1.5 text-muted-foreground">Ready to tackle your study sessions today?</p>
           </div>
           <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
-            <Button variant="outline" className="rounded-2xl bg-white" asChild>
+            <Button variant="outline" className="rounded-2xl bg-card text-foreground shadow-sm hover:bg-secondary hover:text-secondary-foreground" asChild>
               <Link href="/student/schedule"><Calendar className="mr-2 size-4" /> View Calendar</Link>
             </Button>
             <Button className="rounded-2xl shadow-lg shadow-accent/25" asChild>
