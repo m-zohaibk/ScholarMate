@@ -322,7 +322,7 @@ export default function StudentQuizCenter() {
           <Sparkles className="size-3" /> AI Quiz
         </p>
         <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Interactive AI Quiz</h1>
-        <p className="mt-1.5 text-muted-foreground">Test your knowledge with real-time feedback that adapts to your progress.</p>
+        <p className="mt-1.5 text-muted-foreground">Test your knowledge with instant feedback that adapts to your progress.</p>
       </div>
 
       {!quiz ? (

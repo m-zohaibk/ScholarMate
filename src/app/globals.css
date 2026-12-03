@@ -4,50 +4,50 @@
 
 @layer base {
   :root {
-    --background: 207 26% 95%; /* #EEF3F7 */
+    --background: 212 38% 96%; /* #F2F6FA, a clean porcelain blue */
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11%;
-    --primary: 211 71% 44%; /* #216EC0 — brand blue deepened one step so white labels on it (5.18:1) and primary text on white (5.18:1) / on background (4.63:1) all clear 4.5:1 */
+    --primary: 221 83% 53%; /* #2563EB, a richer royal blue: white labels on it 5.17:1, primary text on white 5.17:1, on the app background 4.76:1 */
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
+    --secondary: 214 32% 95%;
     --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 18% 44%; /* #5C6D84 — 4.73:1 on the app background, 5.28:1 on white (was #64748B at 4.26:1 on background) */
-    --accent: 247 78% 60%; /* #5E4CE6 */
+    --muted: 214 32% 95%;
+    --muted-foreground: 215 18% 44%; /* #5C6D84, 4.86:1 on the app background, 5.28:1 on white */
+    --accent: 262 83% 58%; /* #7C3AED, a vivid violet: 5.7:1 against white in both directions */
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 211 71% 44%;
+    --border: 214 30% 90%;
+    --input: 214 30% 90%;
+    --ring: 221 83% 53%;
     --radius: 1rem;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 222 67% 6%; /* #060B18, deep navy ink */
     --foreground: 210 40% 98%;
     /* Elevated surfaces sit one step above the base background so cards and
        popovers read as a layer in front (base vs elevated depth). */
-    --card: 222 47% 8%;
+    --card: 221 55% 10%; /* #0C1526 */
     --card-foreground: 210 40% 98%;
-    --popover: 222 47% 10%;
+    --popover: 221 50% 12%;
     --popover-foreground: 210 40% 98%;
-    --primary: 211 71% 50%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
+    --primary: 212 89% 65%; /* #57A6F5, sky blue lifted for dark surfaces: 7.65:1 on the background, dark ink labels on it 7.11:1 */
+    --primary-foreground: 222 47% 11%;
+    --secondary: 221 40% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
+    --muted: 221 40% 16%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 247 78% 60%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 262 93% 77%; /* #AB8FFA, soft violet lifted for dark surfaces: 7.52:1 on the background */
+    --accent-foreground: 258 51% 13%; /* #1D1033, dark violet ink on the lifted accent */
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 211 71% 50%;
+    --border: 221 40% 18%;
+    --input: 221 40% 18%;
+    --ring: 212 89% 65%;
   }
 }
 

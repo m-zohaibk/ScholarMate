@@ -80,7 +80,7 @@ function NavItems({ role, onNavigate }: { role: 'teacher' | 'student'; onNavigat
             onClick={onNavigate}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'group flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12255a]',
+              'group flex items-center gap-3 rounded-2xl px-4 py-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1f4b]',
               active
                 ? 'bg-white text-primary shadow-lg shadow-black/20'
                 : 'text-white/70 hover:bg-white/10 hover:text-white'
@@ -123,7 +123,7 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
   };
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#0d1b3e] via-[#12255a] to-[#1a2f6e]">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#0a1a38] via-[#0d1f4b] to-[#173068]">
       <div className="px-5 pb-2 pt-6">
         <BrandBlock />
       </div>
@@ -152,7 +152,7 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
         <Link
           href="/"
           onClick={onNavigate}
-          className="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12255a]"
+          className="flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1f4b]"
         >
           <Home className="size-5 shrink-0 text-white/60" /> Home
         </Link>
@@ -160,7 +160,7 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
         <button
           type="button"
           onClick={() => void handleSignOut()}
-          className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12255a]"
+          className="flex w-full items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1f4b]"
         >
           <LogOut className="size-5 shrink-0 text-white/60" /> Sign out
         </button>

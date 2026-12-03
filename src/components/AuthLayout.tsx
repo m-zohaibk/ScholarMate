@@ -10,18 +10,18 @@ const FEATURES = [
   { icon: Target, title: 'Weak areas, fixed', text: 'Your knowledge gaps are found automatically and turned into practice.' },
 ];
 
-/** The ScholarMate brand lockup: graduation-cap mark in a ringed gradient tile + Space Grotesk wordmark. */
+/** The ScholarMate brand lockup: graduation-cap mark in a ringed gradient tile + Plus Jakarta Sans wordmark. */
 export function BrandLockup({ dark = false, centered = false }: { dark?: boolean; centered?: boolean }) {
   return (
     <Link href="/" className={`flex items-center gap-3 ${centered ? 'justify-center' : ''}`}>
-      <span className="relative grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#216ec0] via-[#3f6fe0] to-[#5e4ce6] text-white shadow-lg shadow-[#5e4ce6]/40 ring-1 ring-white/40">
+      <span className="relative grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#3b82f6] to-[#7c3aed] text-white shadow-lg shadow-[#7c3aed]/40 ring-1 ring-white/40">
         <GraduationCap className="size-6" />
-        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[#5e4ce6] shadow">
+        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[#7c3aed] shadow">
           <Sparkles className="size-2.5" />
         </span>
       </span>
       <span className="leading-none">
-        <span className={`block font-headline text-[22px] font-bold tracking-tight ${dark ? 'text-[#0d1b3e] dark:text-white' : 'text-white'}`}>
+        <span className={`block font-headline text-[22px] font-bold tracking-tight ${dark ? 'text-[#0a1a38] dark:text-white' : 'text-white'}`}>
           Scholar<span className="bg-gradient-to-r from-[#6db3ff] to-[#b7a8ff] bg-clip-text text-transparent">Mate</span>
         </span>
         <span className={`mt-1 block text-[11px] font-semibold uppercase tracking-[0.24em] ${dark ? 'text-slate-600 dark:text-white/60' : 'text-white/60'}`}>
@@ -45,13 +45,13 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       </div>
       {/* Brand panel (desktop) */}
       <aside className="relative hidden w-[44%] overflow-hidden lg:flex xl:w-[40%]">
-        <div className="absolute inset-0 bg-[linear-gradient(165deg,#081228_0%,#0d1b3e_38%,#1a3f9e_78%,#5e4ce6_125%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(165deg,#060b18_0%,#0a1a38_38%,#1d4fd7_78%,#7c3aed_125%)]" />
         <div
           className="absolute inset-0 opacity-[0.55]"
           style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1.5px)', backgroundSize: '22px 22px' }}
         />
-        <div className="absolute -left-24 top-1/3 size-80 rounded-full bg-[#257edc]/30 blur-3xl" />
-        <div className="absolute -right-16 -top-10 size-64 rounded-full bg-[#5e4ce6]/40 blur-3xl" />
+        <div className="absolute -left-24 top-1/3 size-80 rounded-full bg-[#2563eb]/30 blur-3xl" />
+        <div className="absolute -right-16 -top-10 size-64 rounded-full bg-[#7c3aed]/40 blur-3xl" />
 
         <div className="relative flex w-full flex-col p-10 xl:p-14">
           <BrandLockup />

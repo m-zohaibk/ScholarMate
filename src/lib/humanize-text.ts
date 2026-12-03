@@ -17,6 +17,10 @@ export function scrubAiTells(text: string): string {
   // Dash punctuation (em dash, en dash, spaced hyphen) becomes a comma.
   out = out.replace(/\s*[—–]\s*/g, ', ');
   out = out.replace(/\s+-\s+/g, ', ');
+  // Common compound words are written as separate words.
+  out = out.replace(/\bwell-known\b/gi, 'well known');
+  out = out.replace(/\bstep-by-step\b/gi, 'step by step');
+  out = out.replace(/\breal-time\b/gi, 'real time');
   // Stock filler openers are dropped, keeping the sentence itself.
   out = out.replace(FILLER_OPENERS, (_match, start: string, ch: string) => start + ch.toUpperCase());
   out = out.replace(/(^|[.!?]\s+)(?:Furthermore|Moreover),\s+/gi, '$1Also, ');

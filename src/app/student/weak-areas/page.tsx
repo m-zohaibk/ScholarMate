@@ -91,7 +91,7 @@ export default function WeakAreasPage() {
       setStudySeed({ target: 'quiz', label: `Practice from your notes: ${stat.topic}`, text: material.text, topic: stat.topic });
     } else {
       setStudySeed({ target: 'quiz', label: `Practice: ${stat.topic}`, text: `Topic: ${stat.topic}. Generate a focused practice quiz on this topic.`, topic: stat.topic });
-      toast({ title: 'Topic practice', description: 'No saved material matched this topic, so the quiz is generated from the topic name. Add the source file for material-based questions.' });
+      toast({ title: 'Topic practice', description: 'No saved material matched this topic, so the quiz is generated from the topic name. Add the source file if you want questions based on your material.' });
     }
     router.push('/student/quizzes');
   };
@@ -104,7 +104,7 @@ export default function WeakAreasPage() {
       setStudySeed({ target: 'notes', label: `Revision notes: ${stat.topic}`, text: material.text, topic: stat.topic });
     } else {
       setStudySeed({ target: 'notes', label: `Revision notes: ${stat.topic}`, text: `Topic: ${stat.topic}. Write focused revision notes on this topic.`, topic: stat.topic });
-      toast({ title: 'Topic revision', description: 'No saved material matched this topic, so the notes are generated from the topic name. Add the source file for material-based notes.' });
+      toast({ title: 'Topic revision', description: 'No saved material matched this topic, so the notes are generated from the topic name. Add the source file if you want notes based on your material.' });
     }
     router.push('/student/notes');
   };
@@ -113,7 +113,7 @@ export default function WeakAreasPage() {
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       <div>
         <p className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-          <Target className="size-3" /> Knowledge-Gap Detection
+          <Target className="size-3" /> Knowledge Gap Detection
         </p>
         <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your Weak Areas</h1>
         <p className="mt-1.5 max-w-2xl text-muted-foreground">

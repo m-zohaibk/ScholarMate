@@ -41,13 +41,13 @@ const FEATURES = [
   {
     icon: FileText,
     title: 'Structured Notes',
-    desc: 'Long chapters become hierarchical summaries with key ideas, sub-points and an executive overview.',
+    desc: 'Long chapters become ordered summaries with key ideas, smaller points and an executive overview.',
     tint: 'bg-emerald-500/10 text-emerald-600',
   },
   {
     icon: ClipboardList,
     title: 'Automated Assessment',
-    desc: 'Teachers paste a syllabus and get balanced, syllabus-aligned exams with answer keys and explanations.',
+    desc: 'Teachers paste a syllabus and get balanced exams that match the syllabus, with answer keys and explanations.',
     tint: 'bg-amber-500/10 text-amber-600',
   },
   {
@@ -66,8 +66,8 @@ const FEATURES = [
 
 const STEPS = [
   { n: '01', title: 'Upload material', desc: 'Drop in PDFs, photos of handwritten notes, DOCX or PPTX files, with no size limits.' },
-  { n: '02', title: 'AI does the heavy lifting', desc: 'Our AI transcribes, summarizes and structures your content into study-ready notes.' },
-  { n: '03', title: 'Practice & master', desc: 'Take auto-generated quizzes with instant feedback and AI explanations until it sticks.' },
+  { n: '02', title: 'AI does the heavy lifting', desc: 'Our AI transcribes, summarizes and structures your content into notes that are ready to study from.' },
+  { n: '03', title: 'Practice & master', desc: 'Take quizzes generated for you, with instant feedback and AI explanations, until it sticks.' },
 ];
 
 export default function Home() {
@@ -138,7 +138,7 @@ export default function Home() {
             <div className="mx-auto max-w-4xl text-center">
               <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-primary/20 bg-card px-4 py-1.5 text-[13px] font-semibold text-primary shadow-sm">
                 <Sparkles className="size-3.5" />
-                AI-powered study companion for students & teachers
+                Study companion for students & teachers, powered by AI
               </div>
               <h1 className="animate-fade-up delay-100 mt-6 font-headline text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
                 Turn any notes into
@@ -284,9 +284,9 @@ export default function Home() {
           <div className="bg-mesh relative overflow-hidden rounded-[2rem] border border-primary/15 px-6 py-14 text-center sm:px-12 lg:py-20">
             <div className="relative mx-auto max-w-2xl">
               <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-                Stop re-reading. <span className="text-gradient">Start remembering.</span>
+                Stop reading the same pages again. <span className="text-gradient">Start remembering.</span>
               </h2>
-              <p className="mt-4 text-muted-foreground">Join ScholarMate and turn your study materials into an AI-powered learning loop today.</p>
+              <p className="mt-4 text-muted-foreground">Join ScholarMate and turn your study materials into a learning loop powered by AI, today.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button size="lg" className="rounded-2xl px-8 shadow-xl shadow-primary/30" asChild>
                   <Link href="/register?role=student">Start learning free</Link>

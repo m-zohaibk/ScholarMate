@@ -11,7 +11,7 @@ import { Clock, CheckCircle2, Circle, Sparkles, Bell, Plus, X, RefreshCw, Trash2
 import { useToast } from '@/hooks/use-toast';
 import { formatDateKey, formatDateLabel, getAttempts, getPlanSetup, getSources, getTasks, makeId, savePlanSetup, saveTasks, type QuizAttempt, type StudyPlanSetup, type StudyTask } from '@/lib/study-store';
 import { useFirebase } from '@/firebase';
-import { deleteTaskFromFirestore, loadAttempts, loadTasks, saveTaskToFirestore } from '@/lib/firestore-store';
+import { deleteTasksFromFirestore, loadAttempts, loadTasks, saveTaskToFirestore, saveTasksToFirestore } from '@/lib/firestore-store';
 import { getTopicStats } from '@/lib/analytics';
 import { fetchJsonWithRetry } from '@/lib/api-response';
 import { StudyPlanDialog } from '@/components/StudyPlanDialog';
@@ -199,8 +199,8 @@ export default function StudySchedulePlanner() {
       const next = [...kept, ...newTasks].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
       setTasks(next);
       saveTasks(next);
-      for (const task of replaced) void deleteTaskFromFirestore(firestore, user, task.id).catch(() => undefined);
-      for (const task of newTasks) void saveTaskToFirestore(firestore, user, task).catch(() => undefined);
+      void deleteTasksFromFirestore(firestore, user, replaced.map((task) => task.id)).catch(() => undefined);
+      void saveTasksToFirestore(firestore, user, newTasks).catch(() => undefined);
 
       const savedSetup: StudyPlanSetup = { ...setup, planTitle: result.planTitle, planSummary: result.summary, generatedAt: new Date().toISOString() };
       savePlanSetup(savedSetup);
@@ -224,7 +224,7 @@ export default function StudySchedulePlanner() {
     const next = tasks.filter((task) => !(task.planId && task.date >= todayKey));
     setTasks(next);
     saveTasks(next);
-    for (const task of removed) void deleteTaskFromFirestore(firestore, user, task.id).catch(() => undefined);
+    void deleteTasksFromFirestore(firestore, user, removed.map((task) => task.id)).catch(() => undefined);
     if (planSetup) {
       const cleared = { ...planSetup, planTitle: undefined, planSummary: undefined, generatedAt: undefined };
       savePlanSetup(cleared);

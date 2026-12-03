@@ -82,7 +82,7 @@ function RegisterForm() {
       <div className="space-y-5">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Join ScholarMate</p>
-          <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0d1b3e] dark:text-foreground">Create your account</h1>
+          <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Create your account</h1>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Your notes, quizzes, scores, and study plan stay saved under your account.</p>
         </div>
 
@@ -107,7 +107,7 @@ function RegisterForm() {
 
           {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
 
-          <Button type="submit" className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#216ec0] to-[#5e4ce6] text-base font-semibold shadow-lg shadow-[#5e4ce6]/25 transition-opacity hover:opacity-95" disabled={busy}>
+          <Button type="submit" className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#2563eb] to-[#7c3aed] text-base text-white font-semibold shadow-lg shadow-[#7c3aed]/25 transition-opacity hover:opacity-95" disabled={busy}>
             {busy ? <><Loader2 className="mr-2 size-5 animate-spin" /> Creating account...</> : `Create ${role} account`}
           </Button>
         </form>

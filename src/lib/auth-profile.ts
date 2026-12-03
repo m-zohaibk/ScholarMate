@@ -11,13 +11,27 @@ export interface UserProfile {
   createdAt: string;
 }
 
+/**
+ * Session cache for profile reads. The auth gate, the app shell and the
+ * login page all ask for the same profile on every session, which used
+ * to cost one billed read each. Within the cache window the profile is
+ * read from Firestore once, and saves update the cached copy.
+ */
+const PROFILE_CACHE_TTL_MS = 5 * 60 * 1000;
+const profileCache = new Map<string, { at: number; profile: UserProfile | null }>();
+
 export async function getUserProfile(firestore: Firestore, uid: string): Promise<UserProfile | null> {
+  const hit = profileCache.get(uid);
+  if (hit && Date.now() - hit.at < PROFILE_CACHE_TTL_MS) return hit.profile;
   const snapshot = await getDoc(doc(firestore, 'userProfiles', uid));
-  return snapshot.exists() ? (snapshot.data() as UserProfile) : null;
+  const profile = snapshot.exists() ? (snapshot.data() as UserProfile) : null;
+  profileCache.set(uid, { at: Date.now(), profile });
+  return profile;
 }
 
 export async function saveUserProfile(firestore: Firestore, profile: UserProfile): Promise<void> {
   await setDoc(doc(firestore, 'userProfiles', profile.id), profile, { merge: true });
+  profileCache.set(profile.id, { at: Date.now(), profile });
 }
 
 const PENDING_ROLE_KEY = 'scholarmate.pendingRole';

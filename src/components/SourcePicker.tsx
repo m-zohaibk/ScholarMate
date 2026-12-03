@@ -8,14 +8,13 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { BookOpen, FileText, Layers, Loader2, Plus, Upload, X } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useFirebase } from '@/firebase';
+
 import { cn } from '@/lib/utils';
 import {
   getSources,
   saveSource,
   type StoredSource,
 } from '@/lib/study-store';
-import { saveSourceToFirestore } from '@/lib/firestore-store';
 import {
   chunksForPageRange,
   chunksForTopics,
@@ -95,7 +94,6 @@ function readAsDataUri(file: File): Promise<string> {
 
 export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: SourcePickerProps) {
   const { toast } = useToast();
-  const { firestore, user } = useFirebase();
   const [sources, setSources] = useState<InspectedSource[]>([]);
   const [choices, setChoices] = useState<Record<string, SourceChoice>>({});
   const [media, setMedia] = useState<MediaMaterial | null>(null);
@@ -119,8 +117,11 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
       pageTexts: inspected.pageTexts,
       fullText: inspected.fullText,
     };
+    // Sources live in the on device library only. They used to be copied
+    // to Firestore on every attach, but nothing ever read them back, and
+    // each copy could be close to a megabyte of extracted text, which
+    // wasted the free plan's daily writes.
     saveSource(stored);
-    void saveSourceToFirestore(firestore, user, stored).catch(() => undefined);
     setSources((current) => [...current.filter((item) => item.name !== inspected.name), inspected]);
     setChoices((current) => ({ ...current, [inspected.id]: defaultChoice(inspected, focusTopicTitle) }));
   };
@@ -139,7 +140,7 @@ export function SourcePicker({ onChange, initialSourceId, initialTopicTitle }: S
     if (media) {
       toast({
         title: 'One scanned file at a time',
-        description: 'Scanned PDFs and images are processed one at a time. Text-based PDFs, DOCX and PPTX files can be combined freely.',
+        description: 'Scanned PDFs and images are processed one at a time. PDFs with selectable text, DOCX and PPTX files can be combined freely.',
       });
       return;
     }

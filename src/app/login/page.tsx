@@ -134,7 +134,7 @@ export default function LoginPage() {
         <div className="space-y-5">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Almost there</p>
-            <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0d1b3e] dark:text-foreground">One last step</h1>
+            <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">One last step</h1>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">You are signed in as {user.email}. Tell us who you are so your records land in the right workspace.</p>
           </div>
           <div className="space-y-2">
@@ -142,7 +142,7 @@ export default function LoginPage() {
             <RolePicker value={roleChoice} onChange={setRoleChoice} />
           </div>
           {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
-          <Button className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#216ec0] to-[#5e4ce6] text-base font-semibold shadow-lg shadow-[#5e4ce6]/25 transition-opacity hover:opacity-95" disabled={savingRole} onClick={() => void completeProfile()}>
+          <Button className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#2563eb] to-[#7c3aed] text-base text-white font-semibold shadow-lg shadow-[#7c3aed]/25 transition-opacity hover:opacity-95" disabled={savingRole} onClick={() => void completeProfile()}>
             {savingRole ? <><Loader2 className="mr-2 size-5 animate-spin" /> Setting up...</> : 'Continue to my workspace'}
           </Button>
         </div>
@@ -150,7 +150,7 @@ export default function LoginPage() {
         <div className="space-y-5">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Welcome back</p>
-            <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0d1b3e] dark:text-foreground">Log in to ScholarMate</h1>
+            <h1 className="mt-2 font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Log in to ScholarMate</h1>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Pick up your notes, quizzes, scores, and study plan where you left off.</p>
           </div>
 
@@ -166,7 +166,7 @@ export default function LoginPage() {
 
             {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
 
-            <Button type="submit" className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#216ec0] to-[#5e4ce6] text-base font-semibold shadow-lg shadow-[#5e4ce6]/25 transition-opacity hover:opacity-95" disabled={busy}>
+            <Button type="submit" className="h-12 w-full rounded-2xl bg-gradient-to-r from-[#2563eb] to-[#7c3aed] text-base text-white font-semibold shadow-lg shadow-[#7c3aed]/25 transition-opacity hover:opacity-95" disabled={busy}>
               {busy ? <><Loader2 className="mr-2 size-5 animate-spin" /> Logging in...</> : 'Log in'}
             </Button>
           </form>

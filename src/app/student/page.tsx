@@ -54,7 +54,7 @@ export default function StudentDashboard() {
       label: 'Study Streak',
       value: completedTasks.length ? `${Math.min(completedTasks.length, 12)} Days` : '0 Days',
       icon: Trophy,
-      card: 'border-0 bg-gradient-to-br from-primary via-[#2f6fd6] to-accent text-white shadow-xl shadow-primary/25',
+      card: 'border-0 bg-gradient-to-br from-primary via-[#3b82f6] to-accent text-white shadow-xl shadow-primary/25',
       iconBox: 'bg-white/20 text-white',
       sub: 'Keep completing tasks to build your streak.',
     },
