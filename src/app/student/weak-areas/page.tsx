@@ -112,10 +112,7 @@ export default function WeakAreasPage() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       <div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-          <Target className="size-3" /> Knowledge Gap Detection
-        </p>
-        <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your Weak Areas</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your Weak Areas</h1>
         <p className="mt-1.5 max-w-2xl text-muted-foreground">
           Every quiz you finish updates this page automatically. Topics are scored from all your attempts. No extra work, just practice where it counts.
         </p>

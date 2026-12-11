@@ -30,24 +30,20 @@ export default function TeacherDashboard() {
   const questionCount = useMemo(() => quizzes.reduce((total, quiz) => total + quiz.questions.length, 0), [quizzes]);
   const stats = [
     { label: 'Generated Quizzes', value: quizzes.length, icon: FileCheck, iconBox: 'bg-primary/10 text-primary' },
-    { label: 'Question Bank', value: questionCount, icon: Users, iconBox: 'bg-accent/10 text-accent' },
-    { label: 'Published Quizzes', value: quizzes.filter((quiz) => quiz.published).length, icon: History, iconBox: 'bg-emerald-500/10 text-emerald-600' },
+    { label: 'Question Bank', value: questionCount, icon: Users, iconBox: 'bg-primary/10 text-primary' },
+    { label: 'Published Quizzes', value: quizzes.filter((quiz) => quiz.published).length, icon: History, iconBox: 'bg-primary/10 text-primary' },
   ];
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       {/* Welcome banner */}
-      <div className="bg-mesh relative overflow-hidden rounded-3xl border border-accent/15 px-6 py-8 sm:px-8">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(60%_80%_at_20%_50%,black,transparent)]" />
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="rounded-3xl border border-border bg-card px-6 py-8 sm:px-8">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-              <Sparkles className="size-3" /> Teacher workspace
-            </p>
-            <h1 className="mt-3 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Welcome, Professor</h1>
-            <p className="mt-1.5 text-muted-foreground">Manage assessments and monitor the content you create.</p>
+            <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your teaching dashboard</h1>
+            <p className="mt-1.5 text-muted-foreground">The quizzes you have generated, published, and still have in draft.</p>
           </div>
-          <Button size="lg" className="w-full rounded-2xl shadow-xl shadow-primary/25 sm:w-auto" asChild>
+          <Button size="lg" className="w-full rounded-2xl sm:w-auto" asChild>
             <Link href="/teacher/quizzes"><PenTool className="mr-2 size-4" /> Generate New Quiz</Link>
           </Button>
         </div>

@@ -14,7 +14,6 @@ import {
   Calendar,
   Home,
   LogOut,
-  Sparkles,
   Menu,
   GraduationCap,
   Target,
@@ -51,15 +50,14 @@ const NAV = {
 function BrandBlock() {
   return (
     <Link href="/" className="flex items-center gap-3">
-      <span className="relative grid size-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/30 ring-1 ring-white/40">
+      <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-primary text-white">
         <GraduationCap className="size-5" />
-        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-accent shadow"><Sparkles className="size-2.5" /></span>
       </span>
       <span className="leading-tight">
         <span className="block font-headline text-[17px] font-bold tracking-tight text-white">
           ScholarMate
         </span>
-        <span className="block text-[11px] font-medium uppercase tracking-[0.18em] text-white/60">
+        <span className="block text-[12px] text-white/60">
           Smart Academic Assistant
         </span>
       </span>
@@ -123,11 +121,11 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
   };
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-[#0a1a38] via-[#0d1f4b] to-[#173068]">
+    <div className="flex h-full flex-col bg-[#0a1a38]">
       <div className="px-5 pb-2 pt-6">
         <BrandBlock />
       </div>
-      <div className="mx-5 mt-4 flex items-center gap-2.5 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur">
+      <div className="mx-5 mt-4 flex items-center gap-2.5 rounded-2xl bg-white/10 px-4 py-3">
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/15 text-white">
           <GraduationCap className="size-5" />
         </span>
@@ -141,7 +139,7 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
       <NavItems role={role} onNavigate={onNavigate} />
       <div className="space-y-1.5 border-t border-white/10 p-3">
         <div className="flex items-center gap-3 rounded-2xl px-4 py-2">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary to-accent text-sm font-bold text-white">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-white">
             {(profile?.name || user?.email || 'U').charAt(0).toUpperCase()}
           </span>
           <span className="min-w-0 leading-tight">
@@ -180,7 +178,7 @@ export function AppShell({ role, children }: AppShellProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-40 border-b border-border bg-background lg:hidden">
         <div className="flex h-16 items-center gap-3 px-4">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -196,16 +194,15 @@ export function AppShell({ role, children }: AppShellProps) {
             </SheetContent>
           </Sheet>
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative grid size-9 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-white shadow-md shadow-primary/25 ring-1 ring-white/40">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary text-white">
               <GraduationCap className="size-5" />
-              <span className="absolute -right-1 -top-1 grid size-3.5 place-items-center rounded-full bg-white text-accent shadow"><Sparkles className="size-2" /></span>
             </span>
             <span className="font-headline text-lg font-bold tracking-tight">
-              Scholar<span className="text-gradient">Mate</span>
+              Scholar<span className="text-primary">Mate</span>
             </span>
           </Link>
           <ThemeToggle className="ml-auto" />
-          <span className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold capitalize text-primary">
             {role}
           </span>
         </div>

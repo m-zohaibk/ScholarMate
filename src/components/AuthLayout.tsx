@@ -1,30 +1,36 @@
 'use client';
 
 import Link from 'next/link';
-import { BookOpen, GraduationCap, PenTool, Sparkles, Target } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
-const FEATURES = [
-  { icon: BookOpen, title: 'Structured notes', text: 'Complete notes generated from your own material, part by part.' },
-  { icon: PenTool, title: 'Adaptive quizzes', text: 'Questions that follow your level, and typed answers are graded on meaning.' },
-  { icon: Target, title: 'Weak areas, fixed', text: 'Your knowledge gaps are found automatically and turned into practice.' },
+const POINTS = [
+  {
+    title: 'Notes from your own material.',
+    text: 'Chapters, slides and photographed handwritten pages become structured notes, written section by section with the summary at the end.',
+  },
+  {
+    title: 'Quizzes marked on meaning.',
+    text: 'Typed answers are graded on what they mean, not matched word for word, and the feedback names what was missing.',
+  },
+  {
+    title: 'Weak areas from your attempts.',
+    text: 'Every finished quiz scores its topics, so your revision list is built from your own marks rather than guesswork.',
+  },
 ];
 
-/** The ScholarMate brand lockup: graduation-cap mark in a ringed gradient tile + Plus Jakarta Sans wordmark. */
+/** The ScholarMate brand lockup: graduation cap mark in a solid tile, Plus Jakarta Sans wordmark. */
 export function BrandLockup({ dark = false, centered = false }: { dark?: boolean; centered?: boolean }) {
   return (
     <Link href="/" className={`flex items-center gap-3 ${centered ? 'justify-center' : ''}`}>
-      <span className="relative grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#2563eb] via-[#3b82f6] to-[#7c3aed] text-white shadow-lg shadow-[#7c3aed]/40 ring-1 ring-white/40">
+      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary text-white">
         <GraduationCap className="size-6" />
-        <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-white text-[#7c3aed] shadow">
-          <Sparkles className="size-2.5" />
-        </span>
       </span>
       <span className="leading-none">
         <span className={`block font-headline text-[22px] font-bold tracking-tight ${dark ? 'text-[#0a1a38] dark:text-white' : 'text-white'}`}>
-          Scholar<span className="bg-gradient-to-r from-[#6db3ff] to-[#b7a8ff] bg-clip-text text-transparent">Mate</span>
+          Scholar<span className={dark ? 'text-primary dark:text-[#e8b33c]' : 'text-[#e8b33c]'}>Mate</span>
         </span>
-        <span className={`mt-1 block text-[11px] font-semibold uppercase tracking-[0.24em] ${dark ? 'text-slate-600 dark:text-white/60' : 'text-white/60'}`}>
+        <span className={`mt-1 block text-[13px] ${dark ? 'text-slate-600 dark:text-white/60' : 'text-white/60'}`}>
           Smart Academic Assistant
         </span>
       </span>
@@ -33,9 +39,9 @@ export function BrandLockup({ dark = false, centered = false }: { dark?: boolean
 }
 
 /**
- * Full-page auth shell: a rich branded panel beside the form on desktop, a
- * branded band on top on mobile. The page owns its entire background — the
- * form never floats over another page.
+ * Full page auth shell: a solid navy panel beside the form on desktop, a
+ * plain lockup above the form on mobile. The page owns its entire
+ * background, so the form never floats over another page.
  */
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -43,49 +49,32 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
         <ThemeToggle />
       </div>
-      {/* Brand panel (desktop) */}
-      <aside className="relative hidden w-[44%] overflow-hidden lg:flex xl:w-[40%]">
-        <div className="absolute inset-0 bg-[linear-gradient(165deg,#060b18_0%,#0a1a38_38%,#1d4fd7_78%,#7c3aed_125%)]" />
-        <div
-          className="absolute inset-0 opacity-[0.55]"
-          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1.5px)', backgroundSize: '22px 22px' }}
-        />
-        <div className="absolute -left-24 top-1/3 size-80 rounded-full bg-[#2563eb]/30 blur-3xl" />
-        <div className="absolute -right-16 -top-10 size-64 rounded-full bg-[#7c3aed]/40 blur-3xl" />
-
-        <div className="relative flex w-full flex-col p-10 xl:p-14">
+      <aside className="hidden w-[44%] bg-[#0a1a38] lg:flex xl:w-[40%]">
+        <div className="flex w-full flex-col p-10 xl:p-14">
           <BrandLockup />
           <div className="mt-16 xl:mt-20">
-            <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#9cc2ff]">AI Academic Hub</p>
-            <h2 className="mt-4 font-headline text-4xl font-bold leading-[1.12] tracking-tight text-white xl:text-[44px]">
-              Learn smarter.
-              <br />
-              <span className="bg-gradient-to-r from-[#6db3ff] to-[#b7a8ff] bg-clip-text text-transparent">Remember longer.</span>
+            <h2 className="font-headline text-4xl font-bold leading-[1.15] tracking-tight text-white xl:text-[40px]">
+              Notes and quizzes from the material you already have
             </h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
-              Upload your material and ScholarMate turns it into notes, quizzes, and a study plan that adapts to you.
+              Upload a chapter, a set of slides, or photographs of your handwritten pages.
+              ScholarMate writes the notes, generates the quizzes, and keeps track of the
+              topics where your marks are lowest.
             </p>
           </div>
-          <div className="mt-12 space-y-5">
-            {FEATURES.map((feature) => (
-              <div key={feature.title} className="flex items-start gap-3.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-[#bcd6ff] ring-1 ring-white/15 backdrop-blur">
-                  <feature.icon className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-sm font-semibold text-white">{feature.title}</span>
-                  <span className="mt-0.5 block max-w-sm text-[13px] leading-relaxed text-white/60">{feature.text}</span>
-                </span>
-              </div>
+          <div className="mt-12 space-y-6 border-t border-white/15 pt-8">
+            {POINTS.map((point) => (
+              <p key={point.title} className="max-w-md text-[14px] leading-relaxed text-white/65">
+                <span className="font-semibold text-white">{point.title}</span> {point.text}
+              </p>
             ))}
           </div>
-          <p className="mt-auto pt-12 text-[11px] font-medium uppercase tracking-[0.24em] text-white/40">
-            ScholarMate · Study · Practice · Improve
+          <p className="mt-auto pt-12 text-[13px] text-white/45">
+            A final year project from Emerson University Multan.
           </p>
         </div>
       </aside>
 
-      {/* Form side */}
       <main className="flex flex-1 items-center justify-center px-4 py-10 sm:px-8">
         <div className="w-full max-w-[440px]">
           <div className="mb-7 lg:hidden">
@@ -95,7 +84,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             {children}
           </div>
           <p className="mt-5 text-center text-xs text-slate-600 dark:text-muted-foreground">
-            Protected accounts · Your records stay private to you
+            Your notes, quizzes and schedule stay private to your account.
           </p>
         </div>
       </main>

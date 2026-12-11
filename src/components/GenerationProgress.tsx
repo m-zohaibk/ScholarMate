@@ -31,7 +31,7 @@ export function GenerationProgress({ title, hint }: { title: string; hint?: stri
         </div>
       </div>
       <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-primary/10">
-        <div className="generation-progress-bar h-full w-1/3 rounded-full bg-gradient-to-r from-primary to-accent" />
+        <div className="generation-progress-bar h-full w-1/3 rounded-full bg-primary" />
       </div>
       <style>{`
         @keyframes generation-slide {

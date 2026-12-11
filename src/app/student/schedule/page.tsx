@@ -237,11 +237,8 @@ export default function StudySchedulePlanner() {
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-            <Clock className="size-3" /> Planner
-          </p>
-          <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Study Planner</h1>
-          <p className="mt-1.5 text-muted-foreground">Plan, track, and improve your learning sessions.</p>
+          <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Study Planner</h1>
+          <p className="mt-1.5 text-muted-foreground">Your sessions by day, including the plan built backwards from your exam dates.</p>
         </div>
         <div className="flex flex-col gap-2.5 sm:flex-row">
           {planSetup?.planTitle && (
@@ -256,7 +253,7 @@ export default function StudySchedulePlanner() {
       </div>
 
       {planSetup?.planTitle && !bannerDismissed && (
-        <Card className="overflow-hidden border-primary/20 bg-gradient-to-r from-primary/[0.07] to-accent/[0.07]">
+        <Card className="overflow-hidden border-primary/20 bg-primary/5">
           <CardContent className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="min-w-0">
               <p className="flex items-center gap-2 font-headline text-lg font-bold">
@@ -311,7 +308,7 @@ export default function StudySchedulePlanner() {
                 <span className="font-bold">{Math.floor(focusMinutes / 60)}h {focusMinutes % 60}m / {Math.floor(goalMinutes / 60)}h</span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-all duration-500" style={{ width: `${Math.min(100, Math.round((focusMinutes / goalMinutes) * 100))}%` }} />
+                <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${Math.min(100, Math.round((focusMinutes / goalMinutes) * 100))}%` }} />
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-2xl bg-primary/5 p-3.5 text-center">

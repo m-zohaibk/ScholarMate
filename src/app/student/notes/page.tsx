@@ -132,7 +132,7 @@ function NoteSections({ sections }: { sections: NoteSection[] }) {
       {sections.map((section, sectionIndex) => (
         <section key={section.heading} className="animate-in fade-in slide-in-from-bottom-2 space-y-4 duration-500">
           <h3 className="flex items-center gap-3 font-headline text-[22px] font-bold leading-snug tracking-tight text-foreground">
-            <span className="h-7 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-primary to-accent" />
+            <span className="h-7 w-1.5 shrink-0 rounded-full bg-primary" />
             <span className="font-headline text-sm font-bold tracking-widest text-primary/50">{String(sectionIndex + 1).padStart(2, '0')}</span>
             {section.heading}
           </h3>
@@ -154,7 +154,7 @@ function NoteSections({ sections }: { sections: NoteSection[] }) {
                         className="animate-in fade-in flex gap-3 text-[15px] leading-7 text-muted-foreground duration-500"
                         style={{ animationDelay: `${Math.min(pointIndex * 60, 360)}ms` }}
                       >
-                        <span className="mt-[10px] size-2 shrink-0 rounded-full bg-gradient-to-br from-primary to-accent" />
+                        <span className="mt-[10px] size-2 shrink-0 rounded-full bg-primary" />
                         <PointText text={point} />
                       </li>
                     ))}
@@ -458,7 +458,7 @@ export default function StudentNotesGenerator() {
   // notes keep it up top, where it is the main content.
   const summaryCard = notes ? (
     <Card className="overflow-hidden border-primary/15">
-      <CardHeader className="bg-gradient-to-r from-primary/10 to-accent/10 py-3.5">
+      <CardHeader className="bg-primary/5 py-3.5">
         <div className="flex items-center gap-2 text-primary"><Highlighter className="size-4" /><span className="text-xs font-bold uppercase tracking-wider">Executive Summary</span></div>
       </CardHeader>
       <CardContent className="pt-4 text-sm leading-relaxed text-muted-foreground">{notes.summary}</CardContent>
@@ -559,7 +559,7 @@ export default function StudentNotesGenerator() {
               <NoteSections sections={streamed.sections.slice(0, revealed)} />
               {streamed.summary ? (
                 <Card className="overflow-hidden border-primary/15">
-                  <CardHeader className="bg-gradient-to-r from-primary/10 to-accent/10 py-3.5">
+                  <CardHeader className="bg-primary/5 py-3.5">
                     <div className="flex items-center gap-2 text-primary"><Highlighter className="size-4" /><span className="text-xs font-bold uppercase tracking-wider">Executive Summary</span></div>
                   </CardHeader>
                   <CardContent className="pt-4 text-sm leading-relaxed text-muted-foreground">{streamed.summary}</CardContent>
@@ -568,7 +568,7 @@ export default function StudentNotesGenerator() {
             </div>
           ) : !notes ? (
             <div className="flex h-full min-h-[420px] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-border bg-card/40 p-8 text-center sm:min-h-[500px]">
-              <span className="grid size-20 place-items-center rounded-3xl bg-gradient-to-br from-primary/10 to-accent/10"><ListTree className="size-9 text-primary" /></span>
+              <span className="grid size-20 place-items-center rounded-3xl bg-primary/10"><ListTree className="size-9 text-primary" /></span>
               <h3 className="mt-5 font-headline text-xl font-bold">No Notes Yet</h3>
               <p className="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">Add your documents, pick the chapters you need, and generate structured notes.</p>
             </div>

@@ -54,7 +54,7 @@ export default function StudentDashboard() {
       label: 'Study Streak',
       value: completedTasks.length ? `${Math.min(completedTasks.length, 12)} Days` : '0 Days',
       icon: Trophy,
-      card: 'border-0 bg-gradient-to-br from-primary via-[#3b82f6] to-accent text-white shadow-xl shadow-primary/25',
+      card: 'border-0 bg-[#0a1a38] text-white',
       iconBox: 'bg-white/20 text-white',
       sub: 'Keep completing tasks to build your streak.',
     },
@@ -63,7 +63,7 @@ export default function StudentDashboard() {
       value: String(attempts.length),
       icon: Zap,
       card: 'border-border/60 bg-card',
-      iconBox: 'bg-accent/10 text-accent',
+      iconBox: 'bg-primary/10 text-primary',
       sub: 'Quizzes finished with AI feedback.',
     },
     {
@@ -71,7 +71,7 @@ export default function StudentDashboard() {
       value: `${Math.floor(studiedMinutes / 60)}h ${studiedMinutes % 60}m`,
       icon: Clock,
       card: 'border-border/60 bg-card',
-      iconBox: 'bg-emerald-500/10 text-emerald-600',
+      iconBox: 'bg-primary/10 text-primary',
       sub: 'Focused time from completed tasks.',
     },
   ];
@@ -79,15 +79,11 @@ export default function StudentDashboard() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       {/* Welcome banner */}
-      <div className="bg-mesh relative overflow-hidden rounded-3xl border border-primary/15 px-6 py-8 sm:px-8">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(60%_80%_at_20%_50%,black,transparent)]" />
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <div className="rounded-3xl border border-border bg-card px-6 py-8 sm:px-8">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-              <Sparkles className="size-3" /> Student workspace
-            </p>
-            <h1 className="mt-3 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Hello, Learner</h1>
-            <p className="mt-1.5 text-muted-foreground">Ready to tackle your study sessions today?</p>
+            <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Your study dashboard</h1>
+            <p className="mt-1.5 text-muted-foreground">Your notes, quizzes, weak areas and today&apos;s sessions, in one place.</p>
           </div>
           <div className="flex flex-col gap-2.5 sm:flex-row md:flex-col lg:flex-row">
             <Button variant="outline" className="rounded-2xl bg-card text-foreground shadow-sm hover:bg-secondary hover:text-secondary-foreground" asChild>

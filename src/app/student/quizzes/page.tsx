@@ -318,10 +318,7 @@ export default function StudentQuizCenter() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 sm:space-y-8">
       <div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-          <Sparkles className="size-3" /> AI Quiz
-        </p>
-        <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">Interactive AI Quiz</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Quizzes</h1>
         <p className="mt-1.5 text-muted-foreground">Test your knowledge with instant feedback that adapts to your progress.</p>
       </div>
 
@@ -329,7 +326,7 @@ export default function StudentQuizCenter() {
         <div className="space-y-5">
           <Card className="overflow-hidden border-border/60">
             <div className="grid md:grid-cols-3">
-              <div className="flex flex-col items-center justify-center bg-gradient-to-br from-primary/10 via-primary/5 to-accent/10 p-7 text-center sm:p-8">
+              <div className="flex flex-col items-center justify-center bg-primary/5 p-7 text-center sm:p-8">
                 <span className="grid size-16 place-items-center rounded-3xl bg-card text-primary shadow-lg shadow-primary/15"><BookOpen className="size-8" /></span>
                 <h3 className="mt-4 font-headline text-xl font-bold">Smart Analysis</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Supports PDFs, printed text, handwriting OCR, DOCX, and PPTX files.</p>
@@ -476,12 +473,9 @@ export default function StudentQuizCenter() {
         <div className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="min-w-0">
-              <p className="mb-1 truncate text-xs font-bold uppercase tracking-[0.14em] text-primary">{quiz.quizTitle}</p>
+              <p className="mb-1 truncate text-sm font-semibold text-muted-foreground">{quiz.quizTitle}</p>
               <h2 className="font-headline text-xl font-bold">Question {activeQuestion + 1} of {quiz.questions.length}</h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card/70 px-3 py-1.5 text-xs font-semibold text-muted-foreground shadow-sm">
-              <Sparkles className="size-3.5 text-accent" /> Vision AI Powered
-            </span>
           </div>
 
           <Progress value={progress} className="h-2.5 rounded-full" />

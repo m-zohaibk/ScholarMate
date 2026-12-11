@@ -54,7 +54,7 @@ export function AuthGate({ role, children }: { role: UserRole; children: React.R
   if (isUserLoading || !user || profile === undefined || !profile || profile.role !== role) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4">
-        <span className="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-lg shadow-primary/25">
+        <span className="grid size-12 place-items-center rounded-2xl bg-primary text-white">
           <Sparkles className="size-6" />
         </span>
         <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">

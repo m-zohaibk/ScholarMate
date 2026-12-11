@@ -184,10 +184,7 @@ export default function TeacherQuizGenerator() {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 sm:space-y-8">
       <div>
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-accent">
-          <Sparkles className="size-3" /> Assessment builder
-        </p>
-        <h1 className="mt-2.5 font-headline text-3xl font-bold tracking-tight sm:text-4xl">AI Quiz Generator</h1>
+        <h1 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Quiz Generator</h1>
         <p className="mt-1.5 text-muted-foreground">Create, review, save, and publish assessments aligned with your curriculum.</p>
       </div>
 
@@ -292,7 +289,7 @@ export default function TeacherQuizGenerator() {
 
           {generatedQuiz && (
             <Card className="overflow-hidden border-border/60 shadow-xl shadow-primary/5 print:shadow-none">
-              <CardHeader className="border-b border-border/60 bg-gradient-to-r from-primary/10 to-accent/10">
+              <CardHeader className="border-b border-border/60 bg-primary/5">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
                     <CardTitle className="font-headline text-xl sm:text-2xl">{generatedQuiz.title}</CardTitle>
