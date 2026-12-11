@@ -121,7 +121,7 @@ function SidebarBody({ role, onNavigate }: { role: 'teacher' | 'student'; onNavi
   };
 
   return (
-    <div className="flex h-full flex-col bg-[#0a1a38]">
+    <div className="flex h-full flex-col bg-gradient-to-b from-[#0d2150] via-[#0a1a38] to-[#060f26]">
       <div className="px-5 pb-2 pt-6">
         <BrandBlock />
       </div>
@@ -178,7 +178,7 @@ export function AppShell({ role, children }: AppShellProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background lg:hidden">
+      <header className="glass sticky top-2 z-40 mx-2 rounded-2xl lg:hidden">
         <div className="flex h-16 items-center gap-3 px-4">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

@@ -119,3 +119,103 @@
     min-width: 0;
   }
 }
+
+/* ---------- Modern theme layer (2026-12-11) ----------
+   Researched direction: bento layouts, liquid glass floating surfaces,
+   oversized tight type, one surgical accent, quiet chrome, scroll driven
+   reveals. The palette stays navy, royal blue and bronze gold, the colors
+   of academic regalia, so the modern layer has a reason behind it. */
+
+@layer utilities {
+  /* Aurora backdrop for hero and auth: layered radial light in brand
+     colors only, no blue to purple wash. */
+  .aurora {
+    background:
+      radial-gradient(720px 420px at 12% -8%, hsl(var(--primary) / 0.20), transparent 62%),
+      radial-gradient(620px 380px at 88% -12%, hsl(var(--accent) / 0.16), transparent 60%),
+      radial-gradient(900px 520px at 55% 115%, hsl(var(--primary) / 0.12), transparent 65%);
+  }
+  .dark .aurora {
+    background:
+      radial-gradient(720px 420px at 12% -8%, hsl(var(--primary) / 0.26), transparent 62%),
+      radial-gradient(620px 380px at 88% -12%, hsl(var(--accent) / 0.14), transparent 60%),
+      radial-gradient(900px 520px at 55% 115%, hsl(var(--primary) / 0.16), transparent 65%);
+  }
+  /* Faint blueprint grid, masked so it fades out instead of tiling. */
+  .grid-fade {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 75%);
+  }
+  /* Liquid glass floating surface. */
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border: 1px solid hsl(var(--foreground) / 0.09);
+    box-shadow: 0 18px 44px -22px rgb(8 18 40 / 0.35), inset 0 1px 0 hsl(0 0% 100% / 0.35);
+  }
+  .dark .glass {
+    background: hsl(var(--card) / 0.62);
+    box-shadow: 0 18px 44px -22px rgb(0 0 0 / 0.7), inset 0 1px 0 hsl(0 0% 100% / 0.08);
+  }
+  /* Bento card with a soft top light and a hover lift. */
+  .bento {
+    border: 1px solid hsl(var(--foreground) / 0.08);
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--card) / 0.86) 100%);
+    box-shadow: 0 14px 36px -24px rgb(8 18 40 / 0.35);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .bento:hover {
+    transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: 0 26px 48px -26px rgb(8 18 40 / 0.45);
+  }
+  /* Brand gradient for a few headline words and primary actions. */
+  .text-brand-gradient {
+    background: linear-gradient(92deg, hsl(var(--primary)) 10%, hsl(var(--accent)) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-brand {
+    background: linear-gradient(120deg, #1d4ed8 0%, #2563eb 55%, #1e40af 100%);
+    box-shadow: 0 14px 30px -14px rgb(37 99 235 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .btn-brand:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 36px -14px rgb(37 99 235 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+  .dark .btn-brand {
+    background: linear-gradient(120deg, #2f7fe0 0%, #57a6f5 60%, #2f7fe0 100%);
+    color: #081226;
+  }
+}
+
+/* Scroll driven reveal where the browser supports it. Content is visible
+   by default everywhere else, so nothing is ever hidden waiting on JS. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento, .bento:hover, .btn-brand, .btn-brand:hover {
+    transform: none;
+    transition: none;
+  }
+}

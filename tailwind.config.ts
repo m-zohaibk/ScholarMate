@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Manrope', 'sans-serif'],
-        headline: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body: ['var(--font-manrope)', 'Manrope', 'sans-serif'],
+        headline: ['var(--font-jakarta)', '"Plus Jakarta Sans"', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

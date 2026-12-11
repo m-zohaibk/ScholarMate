@@ -45,12 +45,14 @@ export function BrandLockup({ dark = false, centered = false }: { dark?: boolean
  */
 export function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-screen w-full bg-[#eef3fa] dark:bg-background">
+    <div className="aurora relative flex min-h-screen w-full bg-[#eef3fa] dark:bg-background">
       <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
         <ThemeToggle />
       </div>
-      <aside className="hidden w-[44%] bg-[#0a1a38] lg:flex xl:w-[40%]">
-        <div className="flex w-full flex-col p-10 xl:p-14">
+      <aside className="relative hidden w-[44%] overflow-hidden bg-[#0a1a38] lg:flex xl:w-[40%]">
+        <div className="pointer-events-none absolute -right-24 -top-28 size-96 rounded-full bg-[#2563eb]/40 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full bg-[#e8b33c]/20 blur-3xl" aria-hidden="true" />
+        <div className="relative flex w-full flex-col p-10 xl:p-14">
           <BrandLockup />
           <div className="mt-16 xl:mt-20">
             <h2 className="font-headline text-4xl font-bold leading-[1.15] tracking-tight text-white xl:text-[40px]">
@@ -80,7 +82,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
           <div className="mb-7 lg:hidden">
             <BrandLockup dark centered />
           </div>
-          <div className="rounded-[26px] border border-[#dbe5f3] bg-white p-6 shadow-[0_24px_60px_-24px_rgba(13,27,62,0.28)] dark:border-border dark:bg-card sm:p-8">
+          <div className="glass rounded-[28px] p-6 sm:p-8">
             {children}
           </div>
           <p className="mt-5 text-center text-xs text-slate-600 dark:text-muted-foreground">
