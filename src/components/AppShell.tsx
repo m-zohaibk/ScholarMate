@@ -178,7 +178,7 @@ export function AppShell({ role, children }: AppShellProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="glass sticky top-2 z-40 mx-2 rounded-2xl lg:hidden">
+      <header className="sticky top-2 z-40 mx-2 rounded-2xl border border-border bg-background/95 shadow-[0_16px_40px_-24px_rgb(8_18_40/0.45)] backdrop-blur-xl lg:hidden">
         <div className="flex h-16 items-center gap-3 px-4">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>

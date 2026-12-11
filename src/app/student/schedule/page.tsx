@@ -17,6 +17,18 @@ import { fetchJsonWithRetry } from '@/lib/api-response';
 import { StudyPlanDialog } from '@/components/StudyPlanDialog';
 import { cn } from '@/lib/utils';
 
+/** Stored times are 24 hour ("16:00"); display them as AM/PM ("4:00 PM").
+    Values already carrying AM/PM pass through unchanged. */
+function formatTime12h(time: string): { clock: string; period: string } {
+  const match = time.trim().match(/^(\d{1,2}):(\d{2})(?:\s*([AaPp][Mm]))?$/);
+  if (!match) return { clock: time, period: '' };
+  if (match[3]) return { clock: `${Number(match[1])}:${match[2]}`, period: match[3].toUpperCase() };
+  const hour24 = Number(match[1]) % 24;
+  const period = hour24 >= 12 ? 'PM' : 'AM';
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+  return { clock: `${hour12}:${match[2]}`, period };
+}
+
 function durationMinutes(duration: string) {
   return Number(duration.match(/(\d+(?:\.\d+)?)h/)?.[1] || 0) * 60 + Number(duration.match(/(\d+)m/)?.[1] || 0);
 }
@@ -337,18 +349,21 @@ export default function StudySchedulePlanner() {
             </CardHeader>
             <CardContent className="p-0">
               {dayTasks.length ? dayTasks.map((task) => (
-                <div key={task.id} className="group flex items-center gap-3.5 border-b border-border/60 p-4 transition-colors last:border-0 hover:bg-primary/[0.03] sm:gap-4 sm:p-5">
-                  <div className="w-14 shrink-0 pt-0.5 text-sm font-bold text-muted-foreground">{task.time}</div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="flex items-center justify-between gap-2.5">
-                      <h4 className={cn('flex min-w-0 items-center gap-1.5 truncate text-[15px] font-bold sm:text-base', task.completed && 'text-muted-foreground line-through')}>
-                        {task.planId && <Sparkles className="size-3.5 shrink-0 text-primary" />}
-                        <span className="truncate">{task.title}</span>
-                      </h4>
-                      <Badge variant="secondary" className="shrink-0 rounded-full font-medium">{task.category}</Badge>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
-                      <Clock className="size-3" />{task.duration}
+                <div key={task.id} className="group flex items-start gap-3 border-b border-border/60 p-4 transition-colors last:border-0 hover:bg-primary/[0.03] sm:gap-4 sm:p-5">
+                  <div className="w-12 shrink-0 pt-0.5 leading-tight sm:w-14">
+                    <span className="block text-[13px] font-bold text-foreground sm:text-sm">{formatTime12h(task.time).clock}</span>
+                    <span className="block text-[11px] font-semibold tracking-wide text-muted-foreground">{formatTime12h(task.time).period}</span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    {/* Title wraps in full instead of truncating: on a phone the
+                        old single line row cut titles to a few words. */}
+                    <h4 className={cn('flex items-start gap-1.5 text-[15px] font-bold leading-snug sm:text-base', task.completed && 'text-muted-foreground line-through')}>
+                      {task.planId && <Sparkles className="mt-1 size-3.5 shrink-0 text-primary" />}
+                      <span className="min-w-0 break-words">{task.title}</span>
+                    </h4>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px] text-muted-foreground">
+                      <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" />{task.duration}</span>
+                      <Badge variant="secondary" className="rounded-full font-medium">{task.category}</Badge>
                     </div>
                   </div>
                   <button
