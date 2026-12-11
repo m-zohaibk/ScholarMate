@@ -9,9 +9,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
 import { useFirebase } from '@/firebase';
-import { clearPendingRole, describeAuthError, ensureUserProfile, getUserProfile, portalPathForRole, saveUserProfile, type UserProfile, type UserRole } from '@/lib/auth-profile';
+import { clearPendingRole, describeAuthError, ensureUserProfile, getUserProfile, portalPathForRole, saveUserProfile, stashPendingRole, type UserProfile, type UserRole } from '@/lib/auth-profile';
 import { RolePicker } from '@/components/RolePicker';
-import { AuthLayout, BrandLockup, GoogleGlyph } from '@/components/AuthLayout';
+import { AuthLayout, BrandLockup } from '@/components/AuthLayout';
+import { AuthChoiceButtons, BackToAuthOptions } from '@/components/AuthChoiceButtons';
 
 function LoadingScreen({ label }: { label: string }) {
   return (
@@ -36,6 +37,9 @@ export default function LoginPage() {
   const [roleChoice, setRoleChoice] = useState<UserRole>('student');
   const [savingRole, setSavingRole] = useState(false);
   const [slow, setSlow] = useState(false);
+  // First screen is the choice of sign in method, no form. Clicking
+  // Continue with email swaps to the email form step.
+  const [step, setStep] = useState<'choice' | 'email'>('choice');
 
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 6000);
@@ -145,17 +149,47 @@ export default function LoginPage() {
             {savingRole ? <><Loader2 className="mr-2 size-5 animate-spin" /> Setting up...</> : 'Continue to my workspace'}
           </Button>
         </div>
-      ) : (
+      ) : step === 'choice' ? (
         <div className="space-y-5">
           <div>
             <h1 className="font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Log in to ScholarMate</h1>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Pick up your notes, quizzes, scores, and study plan where you left off.</p>
           </div>
 
+          <div className="space-y-2">
+            <Label>I am a <span className="font-normal text-muted-foreground">(optional)</span></Label>
+            <RolePicker
+              value={roleChoice}
+              onChange={(role) => {
+                setRoleChoice(role);
+                // Only used if this sign in creates a brand new profile.
+                // An existing account keeps its saved role.
+                stashPendingRole(role);
+              }}
+            />
+          </div>
+
+          {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
+
+          <AuthChoiceButtons onGoogle={() => void handleGoogle()} onEmail={() => { setError(''); setStep('email'); }} busy={busy} />
+
+          <p className="text-center text-sm text-slate-500 dark:text-muted-foreground">
+            New to ScholarMate?{' '}
+            <Link href="/register" className="font-semibold text-primary hover:underline">Create an account</Link>
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-5">
+          <BackToAuthOptions onBack={() => { setError(''); setStep('choice'); }} />
+          <div>
+            <h1 className="font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Log in with email</h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Use the email and password you registered with.</p>
+          </div>
+
           <form className="space-y-4" onSubmit={handleEmailLogin}>
             <div className="space-y-1.5">
               <Label htmlFor="login-email">Email</Label>
-              <Input id="login-email" type="email" className="h-11 rounded-2xl" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
+              <Input id="login-email" type="email" className="h-11 rounded-2xl" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" autoFocus />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="login-password">Password</Label>
@@ -164,18 +198,10 @@ export default function LoginPage() {
 
             {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
 
-            <Button type="submit" className="h-12 w-full rounded-2xl text-base font-semibold" disabled={busy}>
+            <Button type="submit" className="btn-brand h-12 w-full rounded-2xl text-base font-semibold text-white" disabled={busy}>
               {busy ? <><Loader2 className="mr-2 size-5 animate-spin" /> Logging in...</> : 'Log in'}
             </Button>
           </form>
-
-          <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-muted-foreground">
-            <span className="h-px flex-1 bg-slate-200 dark:bg-border" /> or <span className="h-px flex-1 bg-slate-200 dark:bg-border" />
-          </div>
-
-          <Button type="button" variant="outline" className="h-12 w-full rounded-2xl border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 dark:border-border dark:text-foreground dark:hover:bg-secondary" disabled={busy} onClick={() => void handleGoogle()}>
-            <GoogleGlyph className="mr-2.5 size-5" /> Continue with Google
-          </Button>
 
           <p className="text-center text-sm text-slate-500 dark:text-muted-foreground">
             New to ScholarMate?{' '}

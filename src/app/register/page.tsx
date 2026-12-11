@@ -11,7 +11,8 @@ import { Loader2 } from 'lucide-react';
 import { useFirebase } from '@/firebase';
 import { clearPendingRole, describeAuthError, ensureUserProfile, portalPathForRole, saveUserProfile, stashPendingRole, type UserRole } from '@/lib/auth-profile';
 import { RolePicker } from '@/components/RolePicker';
-import { AuthLayout, GoogleGlyph } from '@/components/AuthLayout';
+import { AuthLayout } from '@/components/AuthLayout';
+import { AuthChoiceButtons, BackToAuthOptions } from '@/components/AuthChoiceButtons';
 
 function RegisterForm() {
   const { auth, firestore } = useFirebase();
@@ -23,6 +24,9 @@ function RegisterForm() {
   const [role, setRole] = useState<UserRole>(searchParams.get('role') === 'teacher' ? 'teacher' : 'student');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  // First screen is the choice of sign up method, no form. Clicking
+  // Continue with email swaps to the email form step.
+  const [step, setStep] = useState<'choice' | 'email'>('choice');
 
   // Remember the picked role for the whole tab session, so whichever
   // sign-in path completes the account (Google popup, or finishing via
@@ -79,51 +83,62 @@ function RegisterForm() {
 
   return (
     <AuthLayout>
-      <div className="space-y-5">
-        <div>
-          <h1 className="font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Create your account</h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Your notes, quizzes, scores, and study plan stay saved under your account.</p>
-        </div>
-
-        <div className="space-y-2">
-          <Label>I am registering as a</Label>
-          <RolePicker value={role} onChange={setRole} />
-        </div>
-
-        <form className="space-y-4" onSubmit={handleEmailSignUp}>
-          <div className="space-y-1.5">
-            <Label htmlFor="register-name">Full name</Label>
-            <Input id="register-name" className="h-11 rounded-2xl" placeholder="e.g. Muhammad Zohaib" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
+      {step === 'choice' ? (
+        <div className="space-y-5">
+          <div>
+            <h1 className="font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Create your account</h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Your notes, quizzes, scores, and study plan stay saved under your account.</p>
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="register-email">Email</Label>
-            <Input id="register-email" type="email" className="h-11 rounded-2xl" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="register-password">Password</Label>
-            <Input id="register-password" type="password" className="h-11 rounded-2xl" placeholder="At least 6 characters" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" />
+
+          <div className="space-y-2">
+            <Label>I am registering as a</Label>
+            <RolePicker value={role} onChange={setRole} />
           </div>
 
           {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
 
-          <Button type="submit" className="h-12 w-full rounded-2xl text-base font-semibold" disabled={busy}>
-            {busy ? <><Loader2 className="mr-2 size-5 animate-spin" /> Creating account...</> : `Create ${role} account`}
-          </Button>
-        </form>
+          <AuthChoiceButtons onGoogle={() => void handleGoogle()} onEmail={() => { setError(''); setStep('email'); }} busy={busy} />
 
-        <div className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-muted-foreground">
-          <span className="h-px flex-1 bg-slate-200 dark:bg-border" /> or <span className="h-px flex-1 bg-slate-200 dark:bg-border" />
+          <p className="text-center text-sm text-slate-500 dark:text-muted-foreground">
+            Already have an account?{' '}
+            <Link href="/login" className="font-semibold text-primary hover:underline">Log in</Link>
+          </p>
         </div>
+      ) : (
+        <div className="space-y-5">
+          <BackToAuthOptions onBack={() => { setError(''); setStep('choice'); }} label="All sign up options" />
+          <div>
+            <h1 className="font-headline text-[26px] font-bold leading-tight tracking-tight text-[#0a1a38] dark:text-foreground">Create account with email</h1>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-500 dark:text-muted-foreground">Registering as a {role}. You can change that on the previous screen.</p>
+          </div>
 
-        <Button type="button" variant="outline" className="h-12 w-full rounded-2xl border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 dark:border-border dark:text-foreground dark:hover:bg-secondary" disabled={busy} onClick={() => void handleGoogle()}>
-          <GoogleGlyph className="mr-2.5 size-5" /> Continue with Google
-        </Button>
+          <form className="space-y-4" onSubmit={handleEmailSignUp}>
+            <div className="space-y-1.5">
+              <Label htmlFor="register-name">Full name</Label>
+              <Input id="register-name" className="h-11 rounded-2xl" placeholder="e.g. Muhammad Zohaib" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" autoFocus />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="register-email">Email</Label>
+              <Input id="register-email" type="email" className="h-11 rounded-2xl" placeholder="you@example.com" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="register-password">Password</Label>
+              <Input id="register-password" type="password" className="h-11 rounded-2xl" placeholder="At least 6 characters" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="new-password" />
+            </div>
 
-        <p className="text-center text-sm text-slate-500 dark:text-muted-foreground">
-          Already have an account?{' '}
-          <Link href="/login" className="font-semibold text-primary hover:underline">Log in</Link>
-        </p>
-      </div>
+            {error && <p className="rounded-xl bg-red-500/10 px-3.5 py-2.5 text-sm font-medium text-red-600">{error}</p>}
+
+            <Button type="submit" className="btn-brand h-12 w-full rounded-2xl text-base font-semibold text-white" disabled={busy}>
+              {busy ? <><Loader2 className="mr-2 size-5 animate-spin" /> Creating account...</> : `Create ${role} account`}
+            </Button>
+          </form>
+
+          <p className="text-center text-sm text-slate-500 dark:text-muted-foreground">
+            Already have an account?{' '}
+            <Link href="/login" className="font-semibold text-primary hover:underline">Log in</Link>
+          </p>
+        </div>
+      )}
     </AuthLayout>
   );
 }
