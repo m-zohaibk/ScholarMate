@@ -7,7 +7,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Clock, CheckCircle2, Circle, Sparkles, Bell, Plus, X, RefreshCw, Trash2, Loader2 } from 'lucide-react';
+import { Clock, CheckCircle2, Circle, Sparkles, Bell, Plus, X, RefreshCw, Trash2, Loader2, CalendarDays } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { formatDateKey, formatDateLabel, getAttempts, getPlanSetup, getSources, getTasks, makeId, savePlanSetup, saveTasks, type QuizAttempt, type StudyPlanSetup, type StudyTask } from '@/lib/study-store';
 import { useFirebase } from '@/firebase';
@@ -362,7 +362,7 @@ export default function StudySchedulePlanner() {
                 </div>
               )) : (
                 <div className="p-10 text-center text-muted-foreground sm:p-12">
-                  <span className="mx-auto mb-4 grid size-16 place-items-center rounded-3xl bg-muted"><Calendar className="size-7" /></span>
+                  <span className="mx-auto mb-4 grid size-16 place-items-center rounded-3xl bg-muted"><CalendarDays className="size-7" /></span>
                   <p className="font-medium text-foreground">No tasks planned for this day.</p>
                   <p className="mt-1 text-sm">Tap the + button below to add your first session.</p>
                 </div>
