@@ -11,7 +11,9 @@ import { getUserProfile, portalPathForRole, type UserProfile, type UserRole } fr
  * in. Everyone else is sent to login, or to their own portal.
  */
 export function AuthGate({ role, children }: { role: UserRole; children: React.ReactNode }) {
-  const { firestore, user, isUserLoading } = useFirebase();
+  const { firestore, user: rawUser, isUserLoading } = useFirebase();
+  // Anonymous background sessions never enter a portal.
+  const user = rawUser && !rawUser.isAnonymous ? rawUser : null;
   const router = useRouter();
   const [profile, setProfile] = useState<UserProfile | null | undefined>(undefined);
   const [slow, setSlow] = useState(false);

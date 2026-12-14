@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -26,7 +26,10 @@ function LoadingScreen({ label }: { label: string }) {
 }
 
 export default function LoginPage() {
-  const { auth, firestore, user, isUserLoading } = useFirebase();
+  const { auth, firestore, user: rawUser, isUserLoading } = useFirebase();
+  // An anonymous background session is not a signed-in account. Treating
+  // it as one hid the Google/email choice behind a blank profile card.
+  const user = rawUser && !rawUser.isAnonymous ? rawUser : null;
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -148,6 +151,17 @@ export default function LoginPage() {
           <Button className="h-12 w-full rounded-2xl text-base font-semibold" disabled={savingRole} onClick={() => void completeProfile()}>
             {savingRole ? <><Loader2 className="mr-2 size-5 animate-spin" /> Setting up...</> : 'Continue to my workspace'}
           </Button>
+          <button
+            type="button"
+            className="w-full text-center text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+            onClick={() => {
+              setProfile(undefined);
+              setStep('choice');
+              if (auth) void signOut(auth).catch(() => {});
+            }}
+          >
+            Use a different account
+          </button>
         </div>
       ) : step === 'choice' ? (
         <div className="space-y-5">
